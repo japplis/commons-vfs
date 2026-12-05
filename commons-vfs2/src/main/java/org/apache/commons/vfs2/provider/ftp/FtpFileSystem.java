@@ -17,6 +17,7 @@
 package org.apache.commons.vfs2.provider.ftp;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -130,6 +131,20 @@ public class FtpFileSystem extends AbstractFileSystem {
         }
 
         return client;
+    }
+
+    /**
+     * Gets the accuracy of the last modification time in milliseconds.
+     * <p>
+     * FTP {@code MDTM}/{@code MFMT} commands have 1-second resolution, whereas {@code LIST} output typically has 1-minute resolution.
+     * </p>
+     *
+     * @return 1000 ms when {@code MDTM} is enabled, 60000 ms otherwise.
+     */
+    @Override
+    public double getLastModTimeAccuracy() {
+        final Boolean mdtm = FtpFileSystemConfigBuilder.getInstance().getMdtmLastModifiedTime(getFileSystemOptions());
+        return Boolean.TRUE.equals(mdtm) ? Duration.ofSeconds(1).toMillis() : Duration.ofMinutes(1).toMillis();
     }
 
     /**

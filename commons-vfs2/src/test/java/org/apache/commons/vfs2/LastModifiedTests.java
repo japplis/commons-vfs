@@ -114,7 +114,8 @@ public class LastModifiedTests extends AbstractProviderTest {
             final FileObject file = getReadFolder().resolveFile("file1.txt");
             file.getContent().setLastModifiedTime(yesterdayMillis);
             final long lastModTimeAccuracyMillis = (long) file.getFileSystem().getLastModTimeAccuracy();
-            // folder.refresh(); TODO: does not work with SSH VFS-563
+            file.getParent().refresh();
+            file.refresh();
             final long lastModifiedTime = file.getContent().getLastModifiedTime();
             assertDeltaMillis("set/getLastModified on File", yesterdayMillis, lastModifiedTime,
                 lastModTimeAccuracyMillis);
