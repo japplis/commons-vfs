@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -22,7 +22,7 @@ import org.apache.commons.vfs2.FileSystemOptions;
 import org.apache.commons.vfs2.provider.url.UrlFileSystem;
 
 /**
- * The config BUILDER for various FTP configuration options.
+ * Configuration options builder for resources access.
  */
 public final class ResourceFileSystemConfigBuilder extends FileSystemConfigBuilder {
 
@@ -31,7 +31,7 @@ public final class ResourceFileSystemConfigBuilder extends FileSystemConfigBuild
     /**
      * Gets the singleton builder.
      *
-     * @return the singleton builder.
+     * @return The singleton builder.
      */
     public static ResourceFileSystemConfigBuilder getInstance() {
         return BUILDER;
@@ -45,7 +45,7 @@ public final class ResourceFileSystemConfigBuilder extends FileSystemConfigBuild
      * Gets the class loader from the FileSystemOptions.
      *
      * @param fileSystemOptions The source FileSystemOptions.
-     * @return the class loader from the FileSystemOptions.
+     * @return The class loader from the FileSystemOptions.
      */
     public ClassLoader getClassLoader(final FileSystemOptions fileSystemOptions) {
         return getParam(fileSystemOptions, ClassLoader.class.getName());

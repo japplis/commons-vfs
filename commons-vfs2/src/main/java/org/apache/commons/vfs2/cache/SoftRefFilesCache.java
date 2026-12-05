@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -78,7 +78,6 @@ public class SoftRefFilesCache extends AbstractFilesCache {
     public synchronized void clear(final FileSystem fileSystem) {
         final Map<FileName, Reference<FileObject>> files = getOrCreateFilesystemCache(fileSystem);
         final Iterator<FileSystemAndNameKey> iterKeys = refReverseMap.values().iterator();
-
         while (iterKeys.hasNext()) {
             final FileSystemAndNameKey key = iterKeys.next();
             if (key.getFileSystem() == fileSystem) {
@@ -86,7 +85,6 @@ public class SoftRefFilesCache extends AbstractFilesCache {
                 files.remove(key.getFileName());
             }
         }
-
         if (files.isEmpty()) {
             close(fileSystem);
         }
@@ -107,7 +105,6 @@ public class SoftRefFilesCache extends AbstractFilesCache {
         if (log.isDebugEnabled()) {
             log.debug("Close FileSystem: " + fileSystem.getRootName().getFriendlyURI());
         }
-
         fileSystemCache.remove(fileSystem);
         if (fileSystemCache.isEmpty()) {
             endThread();
@@ -117,9 +114,9 @@ public class SoftRefFilesCache extends AbstractFilesCache {
     /**
      * Constructs a new Reference.
      *
-     * @param file a file object.
-     * @param referenceQueue a ReferenceQueue.
-     * @return a new Reference on the given input.
+     * @param file A file object.
+     * @param referenceQueue A ReferenceQueue.
+     * @return A new Reference on the given input.
      */
     protected Reference<FileObject> createReference(final FileObject file, final ReferenceQueue<FileObject> referenceQueue) {
         return new SoftReference<>(file, referenceQueue);
@@ -136,12 +133,10 @@ public class SoftRefFilesCache extends AbstractFilesCache {
     @Override
     public synchronized FileObject getFile(final FileSystem fileSystem, final FileName fileName) {
         final Map<FileName, Reference<FileObject>> files = getOrCreateFilesystemCache(fileSystem);
-
         final Reference<FileObject> ref = files.get(fileName);
         if (ref == null) {
             return null;
         }
-
         final FileObject fo = ref.get();
         if (fo == null) {
             removeFile(fileSystem, fileName);
@@ -152,8 +147,8 @@ public class SoftRefFilesCache extends AbstractFilesCache {
     /**
      * Gets or creates a new Map.
      *
-     * @param fileSystem the key.
-     * @return an existing or new Map.
+     * @param fileSystem The key.
+     * @return An existing or new Map.
      */
     protected synchronized Map<FileName, Reference<FileObject>> getOrCreateFilesystemCache(final FileSystem fileSystem) {
         if (fileSystemCache.isEmpty()) {
@@ -175,13 +170,10 @@ public class SoftRefFilesCache extends AbstractFilesCache {
         if (log.isDebugEnabled()) {
             log.debug("putFile: " + this.getSafeName(fileObject));
         }
-
         synchronized (this) {
             final Map<FileName, Reference<FileObject>> files = getOrCreateFilesystemCache(fileObject.getFileSystem());
-
             final Reference<FileObject> ref = createReference(fileObject, refQueue);
             final FileSystemAndNameKey key = new FileSystemAndNameKey(fileObject.getFileSystem(), fileObject.getName());
-
             final Reference<FileObject> old = files.put(fileObject.getName(), ref);
             if (old != null) {
                 refReverseMap.remove(old);
@@ -195,13 +187,10 @@ public class SoftRefFilesCache extends AbstractFilesCache {
         if (log.isDebugEnabled()) {
             log.debug("putFile: " + this.getSafeName(fileObject));
         }
-
         synchronized (this) {
             final Map<FileName, Reference<FileObject>> files = getOrCreateFilesystemCache(fileObject.getFileSystem());
-
             final Reference<FileObject> ref = createReference(fileObject, refQueue);
             final FileSystemAndNameKey key = new FileSystemAndNameKey(fileObject.getFileSystem(), fileObject.getName());
-
             final Reference<FileObject> reference = files.get(fileObject.getName());
             if (reference != null && reference.get() != null) {
                 return false;

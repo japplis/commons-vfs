@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -69,7 +69,7 @@ public class CombinedResources extends ResourceBundle {
     /**
      * Gets the resource name.
      *
-     * @return the resource name.
+     * @return The resource name.
      */
     public String getResourceName() {
         return resourceName;
@@ -96,7 +96,7 @@ public class CombinedResources extends ResourceBundle {
     /**
      * Loads resources.
      *
-     * @param locale a Locale.
+     * @param locale A Locale.
      */
     protected void loadResources(final Locale locale) {
         if (locale == null) {
@@ -120,7 +120,7 @@ public class CombinedResources extends ResourceBundle {
     /**
      * Loads a resource.
      *
-     * @param resourceName the resource to load.
+     * @param resourceName The resource to load.
      */
     protected void loadResources(String resourceName) {
         ClassLoader loader = getClass().getClassLoader();

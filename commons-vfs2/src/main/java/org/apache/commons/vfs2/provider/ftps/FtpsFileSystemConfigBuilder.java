@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -42,7 +42,7 @@ public final class FtpsFileSystemConfigBuilder extends FtpFileSystemConfigBuilde
     /**
      * Gets the singleton builder.
      *
-     * @return the singleton builder.
+     * @return The singleton builder.
      */
     public static FtpsFileSystemConfigBuilder getInstance() {
         return BUILDER;
@@ -92,7 +92,7 @@ public final class FtpsFileSystemConfigBuilder extends FtpFileSystemConfigBuilde
      * Gets the KeyManager used to provide a client-side certificate if the FTPS server requests it.
      *
      * @param opts The FileSystemOptions.
-     * @return the key manager instance or {@code null}
+     * @return The key manager instance or {@code null}
      * @see org.apache.commons.net.ftp.FTPSClient#setKeyManager(KeyManager)
      * @since 2.1
      */
@@ -108,7 +108,7 @@ public final class FtpsFileSystemConfigBuilder extends FtpFileSystemConfigBuilde
      * </p>
      *
      * @param opts The FileSystemOptions.
-     * @return the trust manager instance or {@code null}
+     * @return The trust manager instance or {@code null}
      * @see org.apache.commons.net.ftp.FTPSClient#setTrustManager(TrustManager)
      * @since 2.1
      */

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -117,7 +117,7 @@ public class HdfsFileObject extends AbstractFileObject<HdfsFileSystem> {
      */
     @Override
     protected Map<String, Object> doGetAttributes() throws Exception {
-        if (null == stat) {
+        if (stat == null) {
             return super.doGetAttributes();
         }
         final Map<String, Object> attrs = new HashMap<>();
@@ -153,7 +153,7 @@ public class HdfsFileObject extends AbstractFileObject<HdfsFileSystem> {
     @Override
     protected long doGetLastModifiedTime() throws Exception {
         doAttach();
-        if (null != stat) {
+        if (stat != null) {
             return stat.getModificationTime();
         }
         return -1;
@@ -190,7 +190,7 @@ public class HdfsFileObject extends AbstractFileObject<HdfsFileSystem> {
     protected FileType doGetType() throws Exception {
         try {
             doAttach();
-            if (null == stat) {
+            if (stat == null) {
                 return FileType.IMAGINARY;
             }
             if (stat.isDirectory()) {

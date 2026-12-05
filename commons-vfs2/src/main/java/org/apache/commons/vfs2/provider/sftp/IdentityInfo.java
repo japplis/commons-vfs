@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -112,7 +112,7 @@ public class IdentityInfo implements IdentityProvider {
     /**
      * Gets the passphrase of the private key.
      *
-     * @return the passphrase
+     * @return The passphrase
      * @since 2.10.0
      */
     public byte[] getPassphrase() {
@@ -122,7 +122,7 @@ public class IdentityInfo implements IdentityProvider {
     /**
      * Gets the passphrase of the private key.
      *
-     * @return the passphrase
+     * @return The passphrase
      * @since 2.1
      * @deprecated Use {@link #getPassphrase()}.
      */
@@ -134,7 +134,7 @@ public class IdentityInfo implements IdentityProvider {
     /**
      * Gets the file with the private key.
      *
-     * @return the file
+     * @return The file
      * @since 2.1
      */
     public File getPrivateKey() {
@@ -144,7 +144,7 @@ public class IdentityInfo implements IdentityProvider {
     /**
      * Gets the file with the public key.
      *
-     * @return the file
+     * @return The file
      * @since 2.1
      */
     public File getPublicKey() {

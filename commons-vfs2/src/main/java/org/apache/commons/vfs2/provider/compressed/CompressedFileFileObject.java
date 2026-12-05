@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -46,9 +46,9 @@ public abstract class CompressedFileFileObject<FS extends CompressedFileFileSyst
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param container the container.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param container The container.
+     * @param fileSystem The file system.
      */
     protected CompressedFileFileObject(final AbstractFileName fileName, final FileObject container, final FS fileSystem) {
         super(fileName, fileSystem);
@@ -108,7 +108,7 @@ public abstract class CompressedFileFileObject<FS extends CompressedFileFileSyst
     /**
      * Gets the container.
      *
-     * @return the container.
+     * @return The container.
      */
     protected FileObject getContainer() {
         return container;

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -63,7 +63,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
     /**
      * Gets the singleton builder.
      *
-     * @return the singleton builder.
+     * @return The singleton builder.
      */
     public static HttpFileSystemConfigBuilder getInstance() {
         return BUILDER;
@@ -116,7 +116,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the cookies to add to the request.
      *
      * @param opts The FileSystem options.
-     * @return the Cookie array.
+     * @return The Cookie array.
      */
     public Cookie[] getCookies(final FileSystemOptions opts) {
         return getParam(opts, "cookies");
@@ -218,7 +218,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the charset used for url encoding.
      *
      * @param opts The FileSystem options.
-     * @return the charset name.
+     * @return The charset name.
      */
     public String getUrlCharset(final FileSystemOptions opts) {
         return getString(opts, "urlCharset");
@@ -227,7 +227,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
     /**
      * Gets the user agent string.
      *
-     * @param opts the file system options to modify
+     * @param opts The file system options to modify
      * @return User provided User-Agent string, otherwise default of: Commons-VFS
      */
     public String getUserAgent(final FileSystemOptions opts) {
@@ -320,7 +320,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * conversation outweighs any architectural desire to use a stronger authentication scheme than basic/preemptive.
      *
      * @param opts The FileSystemOptions.
-     * @param preemptiveAuth the desired setting; true=enabled and false=disabled.
+     * @param preemptiveAuth The desired setting; true=enabled and false=disabled.
      */
     public void setPreemptiveAuth(final FileSystemOptions opts, final boolean preemptiveAuth) {
         setParam(opts, KEY_PREEMPTIVE_AUTHENTICATION, Boolean.valueOf(preemptiveAuth));
@@ -343,7 +343,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </p>
      *
      * @param opts The FileSystem options.
-     * @param proxyHost the host
+     * @param proxyHost The host
      * @see #setProxyPort
      */
     public void setProxyHost(final FileSystemOptions opts, final String proxyHost) {
@@ -355,7 +355,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * proxy really used.
      *
      * @param opts The FileSystem options.
-     * @param proxyPort the port
+     * @param proxyPort The port
      * @see #setProxyHost
      */
     public void setProxyPort(final FileSystemOptions opts, final int proxyPort) {
@@ -390,7 +390,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the charset used for url encoding.
      *
      * @param opts The FileSystem options.
-     * @param charset the charset name.
+     * @param charset The charset name.
      */
     public void setUrlCharset(final FileSystemOptions opts, final String charset) {
         setParam(opts, "urlCharset", charset);
@@ -399,7 +399,7 @@ public class HttpFileSystemConfigBuilder extends FileSystemConfigBuilder {
     /**
      * Sets the user agent to attach to the outgoing http methods.
      *
-     * @param opts the file system options to modify
+     * @param opts The file system options to modify
      * @param userAgent User Agent String
      */
     public void setUserAgent(final FileSystemOptions opts, final String userAgent) {

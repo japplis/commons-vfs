@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -58,7 +58,7 @@ public class HttpFileProvider extends AbstractOriginatingFileProvider {
     /**
      * Creates a {@link FileSystem}.
      *
-     * @return a new FileSystem, never null.
+     * @return A new FileSystem, never null.
      */
     @Override
     protected FileSystem doCreateFileSystem(final FileName name, final FileSystemOptions fileSystemOptions)
@@ -74,10 +74,8 @@ public class HttpFileProvider extends AbstractOriginatingFileProvider {
             final String internalScheme = lastChar == 's' || lastChar == 'S' ? "https" : "http";
             httpClient = HttpClientFactory.createConnection(internalScheme, rootName.getHostName(),
                     rootName.getPort(),
-                    UserAuthenticatorUtils.toString(UserAuthenticatorUtils.getData(authData,
-                            UserAuthenticationData.USERNAME, UserAuthenticatorUtils.toChar(rootName.getUserName()))),
-                    UserAuthenticatorUtils.toString(UserAuthenticatorUtils.getData(authData,
-                            UserAuthenticationData.PASSWORD, UserAuthenticatorUtils.toChar(rootName.getPassword()))),
+                    UserAuthenticatorUtils.getUserName(rootName, authData),
+                    UserAuthenticatorUtils.getPassword(rootName, authData),
                     fileSystemOptions);
         } finally {
             UserAuthenticatorUtils.cleanup(authData);

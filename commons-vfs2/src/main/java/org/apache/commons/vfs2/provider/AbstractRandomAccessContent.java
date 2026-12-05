@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -34,7 +34,7 @@ public abstract class AbstractRandomAccessContent implements RandomAccessContent
     /**
      * Constructs a new instance for subclasses.
      *
-     * @param mode the RandomAccessMode.
+     * @param mode The RandomAccessMode.
      */
     protected AbstractRandomAccessContent(final RandomAccessMode mode) {
         Objects.requireNonNull(mode, "mode");
@@ -44,7 +44,7 @@ public abstract class AbstractRandomAccessContent implements RandomAccessContent
      * @deprecated see {@link DataInputStream#readLine()} This method will be removed when it is removed from
      *             the DataInput interface this class implements (which will probably never happen).
      * @return The line as a String.
-     * @throws IOException if an error occurs.
+     * @throws IOException Thrown if an error occurs.
      */
     @Override
     @Deprecated

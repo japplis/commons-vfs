@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -39,6 +39,7 @@ public class PrivilegedFileReplicator implements FileReplicator, VfsComponent {
      * An action that closes the wrapped replicator.
      */
     private final class CloseAction implements PrivilegedAction<Object> {
+
         /**
          * Performs the action.
          */
@@ -48,10 +49,12 @@ public class PrivilegedFileReplicator implements FileReplicator, VfsComponent {
             return null;
         }
     }
+
     /**
      * An action that initializes the wrapped replicator.
      */
     private final class InitAction implements PrivilegedExceptionAction<Object> {
+
         /**
          * Performs the action.
          */
@@ -77,7 +80,7 @@ public class PrivilegedFileReplicator implements FileReplicator, VfsComponent {
         /**
          * Performs the action.
          *
-         * @throws Exception if an error occurs.
+         * @throws Exception Thrown if an error occurs.
          */
         @Override
         public File run() throws Exception {

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.vfs2;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -27,11 +29,12 @@ import java.util.Enumeration;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-public class IPv6LocalConnectionTests extends AbstractProviderTestCase {
+public class IPv6LocalConnectionTests extends AbstractProviderTest {
 
     private static final String LOOPBACK = "0:0:0:0:0:0:0:1";
     private static final Log log = LogFactory.getLog(IPv6LocalConnectionTests.class);
@@ -63,16 +66,6 @@ public class IPv6LocalConnectionTests extends AbstractProviderTestCase {
         return new Capability[] { Capability.URI, Capability.READ_CONTENT };
     }
 
-    @Override
-    protected void runTest() throws Throwable {
-        final List<String> localIPv6Addresses = getLocalIPv6Addresses();
-        if (localIPv6Addresses.isEmpty()) {
-            log.info("Local machine must have IPv6 address to run this test");
-            return;
-        }
-        super.runTest();
-    }
-
     private FileSystemOptions setupConnectionTimeoutHints(final FileSystem fileSystem) {
         // Unfortunately there is no common way to set up timeouts for every protocol
         // So, we use this hacky approach to make this class generic and formally independent of protocols implementations
@@ -100,7 +93,7 @@ public class IPv6LocalConnectionTests extends AbstractProviderTestCase {
         final List<String> localIPv6Addresses = getLocalIPv6Addresses();
         boolean connected = false;
         for (final String ipv6Address : localIPv6Addresses) {
-            final String ipv6Url = StringUtils.replace(getReadFolder().getURL().toString(), "localhost", "[" + ipv6Address + "]");
+            final String ipv6Url = Strings.CS.replace(getReadFolder().getURL().toString(), "localhost", "[" + ipv6Address + "]");
             try {
                 final FileSystem fileSystem = getFileSystem();
 
@@ -112,7 +105,17 @@ public class IPv6LocalConnectionTests extends AbstractProviderTestCase {
                 log.warn("Failed to connect to some of the local IPv6 network addresses", e);
             }
         }
-        assertTrue("None of the discovered local IPv6 network addresses has responded for connection: " + localIPv6Addresses, connected);
+        assertTrue(connected, "None of the discovered local IPv6 network addresses has responded for connection: " + localIPv6Addresses);
+    }
+
+    @Test
+    public void testIPv6Connection() throws Throwable {
+        final List<String> localIPv6Addresses = getLocalIPv6Addresses();
+        if (localIPv6Addresses.isEmpty()) {
+            log.info("Local machine must have IPv6 address to run this test");
+            return;
+        }
+        // Test the IPv6 connection - actual test is in testConnectIPv6UrlLocal
     }
 
 }

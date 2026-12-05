@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -103,7 +103,7 @@ public class DefaultFileOperations implements FileOperations {
     }
 
     /**
-     * @param operationClass the operation's class.
+     * @param operationClass The operation's class.
      * @return true if the operation of specified class is supported for current FileObject and false otherwise.
      * @throws FileSystemException if an error occurs.
      */

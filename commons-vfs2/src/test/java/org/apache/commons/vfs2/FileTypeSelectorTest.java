@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -20,7 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Tests FileTypeSelector.
@@ -59,26 +60,19 @@ public class FileTypeSelectorTest {
         }
     }
 
-    @Test
-    public void testFileOrFolders() throws Exception {
-        final FileSelector selector = new FileTypeSelector(FileType.FILE_OR_FOLDER);
-        final FileObject[] foList = baseFolder.findFiles(selector);
-        // Why 0?
-        assertEquals(0, foList.length);
-    }
+    @ParameterizedTest(name = "FileType.{0} should find {1} items")
+    @CsvSource({
+        "FILE_OR_FOLDER, 0",
+        "FILE, 5",
+        "FOLDER, 8"
+    })
 
-    @Test
-    public void testFiles() throws Exception {
-        final FileSelector selector = new FileTypeSelector(FileType.FILE);
+    /** Test file type selector with different file types */
+    public void testFileTypeSelector(final FileType fileType, final int expectedCount) throws Exception {
+        final FileSelector selector = new FileTypeSelector(fileType);
         final FileObject[] foList = baseFolder.findFiles(selector);
-        assertEquals(5, foList.length);
-    }
-
-    @Test
-    public void testFolders() throws Exception {
-        final FileSelector selector = new FileTypeSelector(FileType.FOLDER);
-        final FileObject[] foList = baseFolder.findFiles(selector);
-        assertEquals(8, foList.length);
+        assertEquals(expectedCount, foList.length,
+            () -> "FileType." + fileType + " should find " + expectedCount + " items");
     }
 
 }

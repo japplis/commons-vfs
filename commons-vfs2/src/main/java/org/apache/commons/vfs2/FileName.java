@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -77,7 +77,7 @@ public interface FileName extends Comparable<FileName> {
      * This path cannot be used to resolve the path again.
      * </p>
      *
-     * @return the friendly URI as a String.
+     * @return The friendly URI as a String.
      */
     String getFriendlyURI();
 
@@ -129,14 +129,14 @@ public interface FileName extends Comparable<FileName> {
     /**
      * Gets the root of the file system.
      *
-     * @return the file system root.
+     * @return The file system root.
      */
     FileName getRoot();
 
     /**
      * Gets the root URI string of the file system this file belongs to.
      *
-     * @return the root URI string.
+     * @return The root URI string.
      */
     String getRootURI();
 
@@ -164,7 +164,7 @@ public interface FileName extends Comparable<FileName> {
     /**
      * Gets the absolute URI string of this file.
      *
-     * @return the absolute URI string of this file.
+     * @return The absolute URI string of this file.
      */
     String getURI();
 
@@ -179,7 +179,7 @@ public interface FileName extends Comparable<FileName> {
     /**
      * Tests if another file name is a descendent of this file name.
      *
-     * @param descendent the FileName to check.
+     * @param descendent The FileName to check.
      * @return true if the other FileName is a descendent of this file name.
      */
     boolean isDescendent(FileName descendent);
@@ -187,8 +187,8 @@ public interface FileName extends Comparable<FileName> {
     /**
      * Tests if another file name is a descendent of this file name.
      *
-     * @param descendent the FileName to check.
-     * @param nameScope the NameScope of the FileName.
+     * @param descendent The FileName to check.
+     * @param nameScope The NameScope of the FileName.
      * @return true if the other FileName is a descendent of this file name.
      */
     boolean isDescendent(FileName descendent, NameScope nameScope);

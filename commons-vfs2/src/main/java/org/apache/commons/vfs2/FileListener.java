@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -28,7 +28,7 @@ public interface FileListener {
      * </p>
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     void fileChanged(FileChangeEvent event) throws Exception;
 
@@ -36,7 +36,7 @@ public interface FileListener {
      * Called when a file is created.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     void fileCreated(FileChangeEvent event) throws Exception;
 
@@ -44,7 +44,7 @@ public interface FileListener {
      * Called when a file is deleted.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     void fileDeleted(FileChangeEvent event) throws Exception;
 }

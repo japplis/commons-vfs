@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -85,8 +85,8 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      */
     protected HttpFileObject(final AbstractFileName fileName, final FS fileSystem) {
         this(fileName, fileSystem, HttpFileSystemConfigBuilder.getInstance());
@@ -95,8 +95,8 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      * @param builder Configuration options for HTTP.
      */
     protected HttpFileObject(final AbstractFileName fileName, final FS fileSystem,
@@ -211,8 +211,8 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
      * Encodes the given path.
      *
      * @param unescaped An unescaped path.
-     * @return the encoded path.
-     * @throws URIException if the default protocol charset is not supported
+     * @return The encoded path.
+     * @throws URIException Thrown if the default protocol charset is not supported
      */
     protected String encodePath(final String unescaped) throws URIException {
         return URIUtil.encodePath(unescaped);
@@ -221,7 +221,7 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Gets a new FileContentInfoFactory.
      *
-     * @return a new FileContentInfoFactory.
+     * @return A new FileContentInfoFactory.
      */
     @Override
     protected FileContentInfoFactory getFileContentInfoFactory() {
@@ -240,8 +240,8 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Gets a new HeadMethod.
      *
-     * @return a new HeadMethod.
-     * @throws IOException if an IO error occurs.
+     * @return A new HeadMethod.
+     * @throws IOException Thrown if an IO error occurs.
      */
     HeadMethod getHeadMethod() throws IOException {
         // need to synchronize on the file system as the detach method will clear out "method"
@@ -264,7 +264,7 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Gets the URL charset name.
      *
-     * @return the URL charset name.
+     * @return The URL charset name.
      */
     protected String getUrlCharset() {
         return urlCharset;
@@ -273,7 +273,7 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
     /**
      * Gets the user agent.
      *
-     * @return the user agent.
+     * @return The user agent.
      */
     protected String getUserAgent() {
         return userAgent;
@@ -284,7 +284,7 @@ public class HttpFileObject<FS extends HttpFileSystem> extends AbstractFileObjec
      *
      * @param method The object which gets prepared to access the file object.
      * @throws FileSystemException if an error occurs.
-     * @throws URIException if path cannot be represented.
+     * @throws URIException Thrown if path cannot be represented.
      * @since 2.0 (was package)
      */
     protected void setupMethod(final HttpMethod method) throws FileSystemException, URIException {

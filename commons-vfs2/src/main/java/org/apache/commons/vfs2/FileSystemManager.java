@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -57,7 +57,7 @@ public interface FileSystemManager extends AutoCloseable {
      * Adds the specified FileOperationProvider for the specified scheme.
      * <p>
      * Several FileOperationProvider's might be registered for the same scheme. For example, for {@code "file"} scheme
-     * we can register {@code SvnWsOperationProvider} and {@code CvsOperationProvider.}
+     * we can register {@code SvnWsOperationProvider} and {@code CvsOperationProvider}.
      * </p>
      *
      * @param scheme The scheme associated with this provider.
@@ -156,28 +156,28 @@ public interface FileSystemManager extends AutoCloseable {
     /**
      * Gets the cache strategy used.
      *
-     * @return the CacheStrategy.
+     * @return The CacheStrategy.
      */
     CacheStrategy getCacheStrategy();
 
     /**
      * Gets the class to use to determine the content-type (mime-type).
      *
-     * @return the FileContentInfoFactory.
+     * @return The FileContentInfoFactory.
      */
     FileContentInfoFactory getFileContentInfoFactory();
 
     /**
      * Gets the file object decorator used.
      *
-     * @return the file object decorator Class.
+     * @return The file object decorator Class.
      */
     Class<?> getFileObjectDecorator();
 
     /**
      * Gets the constructor associated to the fileObjectDecorator. We cache it here for performance reasons.
      *
-     * @return the Constructor associated with the FileObjectDecorator.
+     * @return The Constructor associated with the FileObjectDecorator.
      */
     Constructor<?> getFileObjectDecoratorConst();
 
@@ -200,8 +200,8 @@ public interface FileSystemManager extends AutoCloseable {
     /**
      * Gets Providers for file operations.
      *
-     * @param scheme the scheme for which we want to get the list af registered providers.
-     * @return the registered FileOperationProviders for the specified scheme. If there were no providers registered for
+     * @param scheme The scheme for which we want to get the list af registered providers.
+     * @return The registered FileOperationProviders for the specified scheme. If there were no providers registered for
      *         the scheme, it returns null.
      *
      * @throws FileSystemException if an error occurs.
@@ -227,7 +227,7 @@ public interface FileSystemManager extends AutoCloseable {
     /**
      * Returns a stream handler factory to enable URL lookup using this FileSystemManager.
      *
-     * @return the URLStreamHandlerFactory.
+     * @return The URLStreamHandlerFactory.
      */
     URLStreamHandlerFactory getURLStreamHandlerFactory();
 
@@ -308,7 +308,7 @@ public interface FileSystemManager extends AutoCloseable {
      * Resolves a name, relative to this file name. Equivalent to calling
      * {@code resolveName( path, NameScope.FILE_SYSTEM )}.
      *
-     * @param root the base file name
+     * @param root The base file name
      * @param name The name to resolve.
      * @return A {@link FileName} object representing the resolved file name.
      * @throws FileSystemException If the name is invalid.
@@ -319,7 +319,7 @@ public interface FileSystemManager extends AutoCloseable {
      * Resolves a name, relative to the "root" file name. Refer to {@link NameScope} for a description of how names are
      * resolved.
      *
-     * @param root the base file name
+     * @param root The base file name
      * @param name The name to resolve.
      * @param scope The {@link NameScope} to use when resolving the name.
      * @return A {@link FileName} object representing the resolved file name.

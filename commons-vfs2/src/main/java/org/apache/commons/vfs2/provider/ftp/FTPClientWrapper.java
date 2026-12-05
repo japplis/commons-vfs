@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,6 +24,7 @@ import java.time.Instant;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.commons.net.ftp.FTPClient;
+import org.apache.commons.net.ftp.FTPConnectionClosedException;
 import org.apache.commons.net.ftp.FTPFile;
 import org.apache.commons.net.ftp.FTPReply;
 import org.apache.commons.vfs2.FileSystemException;
@@ -35,7 +36,7 @@ import org.apache.commons.vfs2.util.UserAuthenticatorUtils;
 /**
  * A wrapper to the FTPClient to allow automatic reconnect on connection loss.
  * <p>
- * I decided to not to use eg. noop() to determine the state of the connection to avoid unnecessary server round-trips.
+ * I decided to not to use, for example, noop() to determine the state of the connection to avoid unnecessary server round-trips.
  * </p>
  */
 public class FTPClientWrapper implements FtpClient {
@@ -52,8 +53,8 @@ public class FTPClientWrapper implements FtpClient {
     /**
      * Constructs a new instance.
      *
-     * @param rootFileName the root file name.
-     * @param fileSystemOptions the file system options.
+     * @param rootFileName The root file name.
+     * @param fileSystemOptions The file system options.
      * @throws FileSystemException if a file system error occurs.
      */
     protected FTPClientWrapper(final GenericFileName rootFileName, final FileSystemOptions fileSystemOptions)
@@ -70,7 +71,6 @@ public class FTPClientWrapper implements FtpClient {
             // it should be better to really "abort" the transfer, but
             // currently I didn't manage to make it work - so lets "abort" the hard way.
             // return getFtpClient().abort();
-
             disconnect();
             return true;
         } catch (final IOException e) {
@@ -89,22 +89,36 @@ public class FTPClientWrapper implements FtpClient {
         }
     }
 
+    /** {@inheritDoc} */
+    @Override
+    public boolean changeDirectory(final String relPath) throws IOException {
+        try {
+            return getFtpClient().changeWorkingDirectory(relPath);
+        } catch (final IOException e) {
+            disconnect();
+            return getFtpClient().changeWorkingDirectory(relPath);
+        }
+    }
+
     @Override
     public boolean completePendingCommand() throws IOException {
         if (ftpClient != null) {
             return getFtpClient().completePendingCommand();
         }
-
         return true;
     }
 
+    /**
+     * Creates an FTP client.
+     *
+     * @return A new FTP client.
+     * @throws FileSystemException if an error occurs while establishing a connection.
+     */
     private FTPClient createClient() throws FileSystemException {
         final GenericFileName rootName = getRoot();
-
         UserAuthenticationData authData = null;
         try {
             authData = UserAuthenticatorUtils.authenticate(fileSystemOptions, FtpFileProvider.AUTHENTICATOR_TYPES);
-
             return createClient(rootName, authData);
         } finally {
             UserAuthenticatorUtils.cleanup(authData);
@@ -113,19 +127,18 @@ public class FTPClientWrapper implements FtpClient {
 
     /**
      * Creates an FTPClient.
-     * @param rootFileName the root file name.
+     *
+     * @param rootName The root file name.
      * @param authData authentication data.
-     * @return an FTPClient.
-     * @throws FileSystemException if a file system error occurs.
+     * @return An FTPClient.
+     * @throws FileSystemException if an error occurs while establishing a connection.
      */
-    protected FTPClient createClient(final GenericFileName rootFileName, final UserAuthenticationData authData)
+    protected FTPClient createClient(final GenericFileName rootName, final UserAuthenticationData authData)
         throws FileSystemException {
-        return FtpClientFactory.createConnection(rootFileName.getHostName(), rootFileName.getPort(),
-            UserAuthenticatorUtils.getData(authData, UserAuthenticationData.USERNAME,
-                UserAuthenticatorUtils.toChar(rootFileName.getUserName())),
-            UserAuthenticatorUtils.getData(authData, UserAuthenticationData.PASSWORD,
-                UserAuthenticatorUtils.toChar(rootFileName.getPassword())),
-            rootFileName.getPath(), getFileSystemOptions());
+        return FtpClientFactory.createConnection(rootName.getHostName(), rootName.getPort(),
+            UserAuthenticatorUtils.getUserNameChars(rootName, authData),
+            UserAuthenticatorUtils.getPasswordChars(rootName, authData),
+            rootName.getPath(), getFileSystemOptions());
     }
 
     @Override
@@ -140,17 +153,19 @@ public class FTPClientWrapper implements FtpClient {
 
     @Override
     public void disconnect() throws IOException {
-        try {
-            getFtpClient().quit();
-        } catch (final IOException e) {
-            LOG.debug("I/O exception while trying to quit, probably it's a timed out connection, ignoring.", e);
-        } finally {
+        if (ftpClient != null) {
             try {
-                getFtpClient().disconnect();
+                ftpClient.quit();
             } catch (final IOException e) {
-                LOG.warn("I/O exception while trying to disconnect, probably it's a closed connection, ignoring.", e);
+                LOG.debug("I/O exception while trying to quit, connection likely timed out, ignoring.", e);
             } finally {
-                ftpClient = null;
+                try {
+                    getFtpClient().disconnect();
+                } catch (final IOException e) {
+                    LOG.warn("I/O exception while trying to disconnect, connection likely closed, ignoring.", e);
+                } finally {
+                    ftpClient = null;
+                }
             }
         }
     }
@@ -158,17 +173,22 @@ public class FTPClientWrapper implements FtpClient {
     /**
      * Gets the FileSystemOptions.
      *
-     * @return the FileSystemOptions.
+     * @return The FileSystemOptions.
      */
     public FileSystemOptions getFileSystemOptions() {
         return fileSystemOptions;
     }
 
-    private FTPClient getFtpClient() throws FileSystemException {
+    /**
+     * Package-private for debugging only, consider private.
+     *
+     * @return The actual FTP client.
+     * @throws FileSystemException if an error occurs while establishing a connection.
+     */
+    FTPClient getFtpClient() throws FileSystemException {
         if (ftpClient == null) {
             ftpClient = createClient();
         }
-
         return ftpClient;
     }
 
@@ -336,6 +356,33 @@ public class FTPClientWrapper implements FtpClient {
             client.setRestartOffset(restartOffset);
             return client.retrieveFileStream(relPath);
         }
+    }
+
+    /**
+     * A convenience method to send the FTP OPTS command to the server, receive the reply, and return the reply code.
+     * <p>
+     * FTP request Syntax:
+     * </p>
+     * <pre>{@code
+     * opts             = opts-cmd SP command-name
+     *                         [ SP command-options ] CRLF
+     * opts-cmd         = "opts"
+     * command-name     = <any FTP command which allows option setting>
+     * command-options  = <format specified by individual FTP command>
+     * }</pre>
+     * @param commandName The OPTS command name.
+     * @param commandOptions The OPTS command options.
+     * @return The reply code received from the server.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending the command or receiving the server reply.
+     * @since 2.11.0
+     */
+    public int sendOptions(final String commandName, final String commandOptions) throws IOException {
+        // Commons Net 3.12.0
+        // return getFtpClient().opts(commandName, commandOptions);
+        return getFtpClient().sendCommand("OPTS", commandName + ' ' + commandOptions);
     }
 
     @Override

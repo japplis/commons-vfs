@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -20,7 +20,7 @@ import java.io.File;
 import java.util.Objects;
 
 /**
- * Enumeration of IO case sensitivity.
+ * Enumerates IO case sensitivity options.
  * <p>
  * Different filing systems have different rules for case-sensitivity. Windows
  * is case-insensitive, Unix is case-sensitive.
@@ -71,8 +71,8 @@ public enum IOCase {
     /**
      * Factory method to create an IOCase from a name.
      *
-     * @param name the name to find
-     * @return the IOCase object
+     * @param name The name to find
+     * @return The IOCase object
      * @throws IllegalArgumentException if the name is invalid
      */
     public static IOCase forName(final String name) {
@@ -93,8 +93,8 @@ public enum IOCase {
     /**
      * Constructs a new instance.
      *
-     * @param name      the name
-     * @param sensitive the sensitivity
+     * @param name      The name
+     * @param sensitive The sensitivity
      */
     IOCase(final String name, final boolean sensitive) {
         this.name = name;
@@ -107,8 +107,8 @@ public enum IOCase {
      * This method mimics {@link String#compareTo} but takes case-sensitivity into
      * account.
      *
-     * @param str1 the first string to compare, not null
-     * @param str2 the second string to compare, not null
+     * @param str1 The first string to compare, not null
+     * @param str2 The second string to compare, not null
      * @return true if equal using the case rules
      * @throws NullPointerException if either string is null
      */
@@ -124,8 +124,8 @@ public enum IOCase {
      * This method mimics {@link String#endsWith} but takes case-sensitivity into
      * account.
      *
-     * @param str the string to check, not null
-     * @param end the end to compare against, not null
+     * @param str The string to check, not null
+     * @param end The end to compare against, not null
      * @return true if equal using the case rules
      * @throws NullPointerException if either string is null
      */
@@ -140,15 +140,14 @@ public enum IOCase {
      * This method mimics {@link String#equals} but takes case-sensitivity into
      * account.
      *
-     * @param str1 the first string to compare, not null
-     * @param str2 the second string to compare, not null
+     * @param str1 The first string to compare, not null
+     * @param str2 The second string to compare, not null
      * @return true if equal using the case rules
      * @throws NullPointerException if either string is null
      */
     public boolean checkEquals(final String str1, final String str2) {
-        if (str1 == null || str2 == null) {
-            throw new NullPointerException("The strings must not be null");
-        }
+        Objects.requireNonNull(str1, "str1");
+        Objects.requireNonNull(str2, "str2");
         return sensitive ? str1.equals(str2) : str1.equalsIgnoreCase(str2);
     }
 
@@ -159,10 +158,10 @@ public enum IOCase {
      * This method mimics parts of {@link String#indexOf(String, int)} but takes
      * case-sensitivity into account.
      *
-     * @param str           the string to check, not null
-     * @param strStartIndex the index to start at in str
-     * @param search        the start to search for, not null
-     * @return the first index of the search String, -1 if no match or {@code null}
+     * @param str           The string to check, not null
+     * @param strStartIndex The index to start at in str
+     * @param search        The start to search for, not null
+     * @return The first index of the search String, -1 if no match or {@code null}
      *         string input
      * @throws NullPointerException if either string is null
      * @since 2.0
@@ -187,9 +186,9 @@ public enum IOCase {
      * {@link String#regionMatches(boolean, int, String, int, int)} but takes
      * case-sensitivity into account.
      *
-     * @param str           the string to check, not null
-     * @param strStartIndex the index to start at in str
-     * @param search        the start to search for, not null
+     * @param str           The string to check, not null
+     * @param strStartIndex The index to start at in str
+     * @param search        The start to search for, not null
      * @return true if equal using the case rules
      * @throws NullPointerException if either string is null
      */
@@ -203,8 +202,8 @@ public enum IOCase {
      * This method mimics {@link String#startsWith(String)} but takes
      * case-sensitivity into account.
      *
-     * @param str   the string to check, not null
-     * @param start the start to compare against, not null
+     * @param str   The string to check, not null
+     * @param start The start to compare against, not null
      * @return true if equal using the case rules
      * @throws NullPointerException if either string is null
      */
@@ -215,7 +214,7 @@ public enum IOCase {
     /**
      * Gets the name of the constant.
      *
-     * @return the name of the constant
+     * @return The name of the constant
      */
     public String getName() {
         return name;
@@ -234,7 +233,7 @@ public enum IOCase {
      * Replaces the enumeration from the stream with a real one. This ensures that
      * the correct flag is set for SYSTEM.
      *
-     * @return the resolved object
+     * @return The resolved object
      */
     private Object readResolve() {
         return forName(name);
@@ -243,7 +242,7 @@ public enum IOCase {
     /**
      * Gets a string describing the sensitivity.
      *
-     * @return a string describing the sensitivity
+     * @return A string describing the sensitivity
      */
     @Override
     public String toString() {

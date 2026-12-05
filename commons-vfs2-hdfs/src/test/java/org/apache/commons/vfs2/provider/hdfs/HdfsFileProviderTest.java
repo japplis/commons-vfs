@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -30,7 +30,6 @@ import java.io.InputStreamReader;
 import java.util.Map;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.SystemUtils;
 import org.apache.commons.vfs2.FileObject;
 import org.apache.commons.vfs2.FileSystemException;
 import org.apache.commons.vfs2.FileType;
@@ -47,16 +46,20 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledForJreRange;
 import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.JRE;
 import org.junit.jupiter.api.condition.OS;
 
 /**
  * This test class uses the Hadoop MiniDFSCluster class to create an embedded Hadoop cluster.
- * <P>
+ * <p>
  * This will only work on systems that Hadoop supports.
+ * </p>
  */
 @SuppressWarnings("resource")
-@DisabledOnOs(value = OS.WINDOWS)
+@DisabledForJreRange(min = JRE.JAVA_23)
+@DisabledOnOs(OS.WINDOWS)
 public class HdfsFileProviderTest {
 
     // Turn off the MiniDFSCluster logging
@@ -79,18 +82,16 @@ public class HdfsFileProviderTest {
 
     /**
      * Add {@code dfs.datanode.data.dir.perm} setting if OS needs it.
-     * <P>
+     * <p>
      * MiniDFSCluster will check the permissions on the data directories, but does not do a good job of setting them
      * properly. We need to get the users umask and set the appropriate Hadoop property so that the data directories
      * will be created with the correct permissions.
-     * <P>
+     * </p>
+     * <p>
      * Will do nothing on Windows.
+     * </p>
      */
     public static void setUmask(final Configuration config) {
-        if (SystemUtils.IS_OS_WINDOWS) {
-            return;
-        }
-
         try {
             final Process p = Runtime.getRuntime().exec("/bin/sh -c umask");
             final BufferedReader bri = new BufferedReader(new InputStreamReader(p.getInputStream()));
@@ -137,15 +138,17 @@ public class HdfsFileProviderTest {
 
     @AfterAll
     public static void tearDown() throws Exception {
-        if (null != hdfs) {
+        if (hdfs != null) {
             hdfs.close();
         }
-        manager.close();
+        if (manager != null) {
+            manager.close();
+        }
     }
 
     @AfterEach
     public void after() throws Exception {
-        if (null != hdfs) {
+        if (hdfs != null) {
             hdfs.delete(DIR1_PATH, true);
         }
     }

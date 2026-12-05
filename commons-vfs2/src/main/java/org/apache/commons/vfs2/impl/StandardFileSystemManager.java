@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -28,6 +28,7 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.vfs2.FileSystemException;
@@ -35,6 +36,7 @@ import org.apache.commons.vfs2.VfsLog;
 import org.apache.commons.vfs2.operations.FileOperationProvider;
 import org.apache.commons.vfs2.provider.FileProvider;
 import org.apache.commons.vfs2.util.Messages;
+import org.apache.commons.xml.secure.SecureDocumentBuilderFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
@@ -103,7 +105,7 @@ public class StandardFileSystemManager extends DefaultFileSystemManager {
     /**
      * Adds a provider from a provider definition.
      *
-     * @param providerDef the provider definition
+     * @param providerDef The provider definition
      * @param isDefault true if the default should be used.
      * @throws FileSystemException if an error occurs.
      */
@@ -207,13 +209,7 @@ public class StandardFileSystemManager extends DefaultFileSystemManager {
         } catch (final Exception e) {
             throw new FileSystemException("vfs.impl/load-config.error", configUri.toString(), e);
         } finally {
-            if (configStream != null) {
-                try {
-                    configStream.close();
-                } catch (final IOException e) {
-                    getLogger().warn(e.getLocalizedMessage(), e);
-                }
-            }
+            IOUtils.closeQuietly(configStream, e -> getLogger().warn(e.getLocalizedMessage(), e));
         }
     }
 
@@ -241,7 +237,7 @@ public class StandardFileSystemManager extends DefaultFileSystemManager {
     /**
      * Gets a new DefaultFileReplicator.
      *
-     * @return a new DefaultFileReplicator.
+     * @return A new DefaultFileReplicator.
      */
     protected DefaultFileReplicator createDefaultFileReplicator() {
         return new DefaultFileReplicator();
@@ -254,7 +250,7 @@ public class StandardFileSystemManager extends DefaultFileSystemManager {
      * @throws ParserConfigurationException if an error occurs.
      */
     private DocumentBuilder createDocumentBuilder() throws ParserConfigurationException {
-        final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        final DocumentBuilderFactory factory = SecureDocumentBuilderFactory.newInstance();
         factory.setIgnoringElementContentWhitespace(true);
         factory.setIgnoringComments(true);
         factory.setExpandEntityReferences(true);
@@ -275,7 +271,7 @@ public class StandardFileSystemManager extends DefaultFileSystemManager {
     /**
      * Enumerates resources from different class loaders.
      *
-     * @throws IOException if {@code getResource} failed.
+     * @throws IOException Thrown if {@code getResource} failed.
      * @see #findClassLoader()
      */
     private Enumeration<URL> enumerateResources(final String name) throws IOException {

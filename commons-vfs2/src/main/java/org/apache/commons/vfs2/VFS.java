@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -108,7 +108,7 @@ public final class VFS {
     /**
      * Resets the FileSystemManager to the default.
      *
-     * @return the new FileSystemManager.
+     * @return The new FileSystemManager.
      * @throws FileSystemException if an error occurs creating the manager.
      * @since 2.5.0
      */
@@ -120,7 +120,7 @@ public final class VFS {
     /**
      * Sets the file system manager.
      *
-     * @param manager the file system manager
+     * @param manager The file system manager
      * @since 2.2
      */
     public static synchronized void setManager(final FileSystemManager manager) {

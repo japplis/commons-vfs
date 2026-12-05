@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -38,10 +38,10 @@ public class HdfsRandomAccessContent extends AbstractRandomAccessContent {
     private final Path path;
 
     /**
-     * Create random access content.
+     * Creates a new instance for random access content.
      *
-     * @param path A Hadoop Path
-     * @param fs A Hadoop FileSystem
+     * @param path A Hadoop Path.
+     * @param fs A Hadoop FileSystem.
      * @throws IOException when the path cannot be processed.
      */
     public HdfsRandomAccessContent(final Path path, final FileSystem fs) throws IOException {

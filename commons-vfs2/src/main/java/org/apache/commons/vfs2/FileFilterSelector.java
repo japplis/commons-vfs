@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -40,7 +40,7 @@ public class FileFilterSelector extends FileDepthSelector {
 
     /**
      * Constructs a new instance with a FileFilter.
-     * @param fileFilter the FileFilter.
+     * @param fileFilter The FileFilter.
      */
     public FileFilterSelector(final FileFilter fileFilter) {
         super(1, 1);

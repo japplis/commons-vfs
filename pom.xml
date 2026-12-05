@@ -8,7 +8,7 @@
    (the "License"); you may not use this file except in compliance with
    the License.  You may obtain a copy of the License at
 
-        http://www.apache.org/licenses/LICENSE-2.0
+        https://www.apache.org/licenses/LICENSE-2.0
 
    Unless required by applicable law or agreed to in writing, software
    distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,19 +21,16 @@
   <parent>
     <groupId>org.apache.commons</groupId>
     <artifactId>commons-parent</artifactId>
-    <version>81</version>
+    <version>107</version>
   </parent>
-
   <modelVersion>4.0.0</modelVersion>
   <artifactId>commons-vfs2-project</artifactId>
   <name>Apache Commons VFS Project</name>
   <description>Apache Commons VFS is a Virtual File System library.</description>
   <packaging>pom</packaging>
-  <version>2.10.0-SNAPSHOT</version>
-
+  <version>2.11.0-SNAPSHOT</version>
   <url>https://commons.apache.org/proper/commons-vfs/</url>
   <inceptionYear>2002</inceptionYear>
-
   <modules>
     <module>commons-vfs2</module>
     <module>commons-vfs2-ant</module>
@@ -45,12 +42,9 @@
     <module>commons-vfs2-distribution</module>
   </modules>
   <!-- commons-vfs2-sandbox is in profile include-sandbox -->
-
   <issueManagement>
-    <system>jira</system>
     <url>https://issues.apache.org/jira/browse/VFS</url>
   </issueManagement>
-
   <scm>
     <connection>scm:git:https://gitbox.apache.org/repos/asf/commons-vfs.git</connection>
     <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/commons-vfs.git</developerConnection>
@@ -60,10 +54,8 @@
   <properties>
     <commons.parent.dir>${basedir}</commons.parent.dir>
     <commons.encoding>UTF-8</commons.encoding>
-
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-
     <!-- bare ID without major version or commons- prefix -->
     <commons.componentid>vfs</commons.componentid>
     <commons.packageId>vfs2</commons.packageId>
@@ -74,11 +66,11 @@
     <commons.siteOutputDirectory>${basedir}/target/site</commons.siteOutputDirectory>
     <commons.releaseNotesLocation>${commons.parent.dir}/RELEASE-NOTES.txt</commons.releaseNotesLocation>
     <commons.distSvnStagingUrl>scm:svn:https://dist.apache.org/repos/dist/dev/commons/${commons.componentid}</commons.distSvnStagingUrl>
-    <commons.release.version>2.10.0</commons.release.version>
-    <commons.release.next>2.10.1</commons.release.next>
+    <commons.release.version>2.11.0</commons.release.version>
+    <commons.release.next>2.11.1</commons.release.next>
     <!-- Commons Release Plugin -->
     <!-- Previous version of the component (used for reporting binary compatibility check)-->
-    <commons.bc.version>2.9.0</commons.bc.version>
+    <commons.bc.version>2.10.0</commons.bc.version>
     <!--
       Define the following in ~/.m2/settings.xml in an active profile:
       (or provide them on the command line)
@@ -89,7 +81,6 @@
     <commons.release.name>commons-vfs-${commons.release.version}</commons.release.name>
     <commons.release.desc>(requires Java 8 or above)</commons.release.desc>
     <commons.release.isDistModule>false</commons.release.isDistModule>
-
     <!-- make sure bundle plugin has dependency informations for 'optional' -->
     <commons.osgi.excludeDependencies />
     <commons.osgi.import>
@@ -97,26 +88,27 @@
     </commons.osgi.import>
     <!-- Avoid warnings about being unable to find jars during site building -->
     <dependency.locations.enabled>false</dependency.locations.enabled>
-    <hadoop.version>3.4.1</hadoop.version>
-    <httpcore5.version>5.3.3</httpcore5.version>
-    <httpclient5.version>5.4.1</httpclient5.version>
+    <!-- hadoop.version version 3.5.0 requires Java 17: https://central.sonatype.com/artifact/org.apache.hadoop/hadoop-main/3.5.0 -->
+    <hadoop.version>3.4.3</hadoop.version>
+    <httpcore5.version>5.5</httpcore5.version>
+    <httpclient5.version>5.6.5</httpclient5.version>
     <jackrabbit1.version>1.6.5</jackrabbit1.version>
+    <mina.sshd.version>3.0.0-M7</mina.sshd.version>
     <!-- Don't use jackrabbit2 2.21.x, it's labeled "unstable". -->
     <!-- 2.22.0 requires Java 11. -->
-    <jackrabbit2.version>2.20.16</jackrabbit2.version>
-    <slf4j.version>2.0.16</slf4j.version>
-    <log4j2.version>2.24.3</log4j2.version>
-    <collections4.version>4.5.0-M3</collections4.version>
+    <jackrabbit2.version>2.20.18</jackrabbit2.version>
+    <slf4j.version>2.0.20</slf4j.version>
+    <log4j2.version>2.26.1</log4j2.version>
+    <collections4.version>4.6.0</collections4.version>
     <jsch.version>0.1.55</jsch.version>
     <httpclient3.version>3.1</httpclient3.version>
-    <ant.version>1.10.15</ant.version>
+    <ant.version>1.10.18</ant.version>
     <clirr.skip>true</clirr.skip>
     <japicmp.skip>false</japicmp.skip>
     <jacoco.skip>false</jacoco.skip>
     <!-- project.build.outputTimestamp is managed by Maven plugins, see https://maven.apache.org/guides/mini/guide-reproducible-builds.html -->
-    <project.build.outputTimestamp>2025-02-01T21:47:58Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2025-02-14T13:36:40Z</project.build.outputTimestamp>
   </properties>
-
   <build>
     <!-- japicmp:cmp needs package to work from a jar -->
     <defaultGoal>clean verify apache-rat:check japicmp:cmp javadoc:javadoc spotbugs:check pmd:check checkstyle:check</defaultGoal>
@@ -140,17 +132,17 @@
           <artifactId>apache-rat-plugin</artifactId>
           <!-- Should agree with config in reporting section -->
           <configuration>
-            <excludes combine.children="append">
+            <inputExcludes combine.children="append">
               <!--  trivial test data text files -->
-              <exclude>src/test/resources/test-data/**/*.bin</exclude>
-              <exclude>src/test/resources/test-data/**/*.txt</exclude>
-              <exclude>src/test/resources/test-data/**/*.tgz</exclude>
-              <exclude>src/test/resources/test-data/**/*.tbz2</exclude>
-              <exclude>src/test/resources/test-data/test.mf</exclude>
+              <inputExclude>**/src/test/resources/test-data/**/*.bin</inputExclude>
+              <inputExclude>**/src/test/resources/test-data/**/*.txt</inputExclude>
+              <inputExclude>**/src/test/resources/test-data/**/*.tgz</inputExclude>
+              <inputExclude>**/src/test/resources/test-data/**/*.tbz2</inputExclude>
+              <inputExclude>**/src/test/resources/test-data/test.mf</inputExclude>
               <!--  implicite exclude does not work if sandbox profile is not activated -->
-              <exclude>commons-vfs2-sandbox/**</exclude>
-              <exclude>dist/target/**</exclude>
-            </excludes>
+              <inputExclude>commons-vfs2-sandbox/**</inputExclude>
+              <inputExclude>**/dist/target/**</inputExclude>
+            </inputExcludes>
           </configuration>
         </plugin>
       <plugin>
@@ -173,13 +165,6 @@
                 <semanticVersionLevel>PATCH</semanticVersionLevel>
               </overrideCompatibilityChangeParameter>
             </overrideCompatibilityChangeParameters>
-            <excludes>
-              <!-- Remove this section after 2.10.0 -->
-              <!-- Package moved to new module commons-vfs-hdfs -->
-              <exclude>org.apache.commons.vfs2.provider.hdfs</exclude>
-              <!-- Package moved to new module commons-vfs-ant -->
-              <exclude>org.apache.commons.vfs2.tasks</exclude>
-            </excludes>
           </parameter>
         </configuration>
       </plugin>
@@ -195,7 +180,6 @@
         </plugin>
       </plugins>
     </pluginManagement>
-
     <resources>
       <resource>
         <directory>${basedir}/osgi</directory>
@@ -205,7 +189,6 @@
         </includes>
       </resource>
     </resources>
-
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -251,7 +234,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-            <argLine>-Xmx64m</argLine>
+            <argLine>@{argLine} -Xmx64m</argLine>
         </configuration>
       </plugin>
       <plugin>
@@ -277,7 +260,6 @@
       </plugin>
     </plugins>
   </build>
-
   <reporting>
     <plugins>
       <plugin>
@@ -352,7 +334,6 @@
       -->
     </plugins>
   </reporting>
-
   <dependencyManagement>
     <dependencies>
       <!-- artifacts of project, versions managed by release-plugin -->
@@ -378,22 +359,26 @@
         <artifactId>commons-vfs2-examples</artifactId>
         <version>${project.version}</version>
       </dependency>
-
-      <!-- 3rd party dependencies -->
+      <!-- dependencies -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-secure-xml</artifactId>
+        <version>1.1.1</version>
+      </dependency>
       <dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
-        <version>1.3.4</version>
+        <version>1.4.0</version>
       </dependency>
       <dependency>
         <groupId>commons-codec</groupId>
         <artifactId>commons-codec</artifactId>
-        <version>1.18.0</version>
+        <version>1.23.0</version>
       </dependency>
       <dependency>
         <groupId>commons-net</groupId>
         <artifactId>commons-net</artifactId>
-        <version>3.11.1</version>
+        <version>3.13.0</version>
       </dependency>
       <dependency>
         <groupId>org.apache.commons</groupId>
@@ -411,11 +396,6 @@
         <version>4.5.14</version>
       </dependency>
       <dependency>
-        <groupId>org.apache.httpcomponents.core5</groupId>
-        <artifactId>httpcore5</artifactId>
-        <version>${httpcore5.version}</version>
-      </dependency>
-      <dependency>
         <groupId>org.apache.httpcomponents.client5</groupId>
         <artifactId>httpclient5</artifactId>
         <version>${httpclient5.version}</version>
@@ -423,7 +403,7 @@
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-compress</artifactId>
-        <version>1.27.1</version>
+        <version>1.28.0</version>
       </dependency>
       <dependency>
         <groupId>org.apache.ant</groupId>
@@ -443,12 +423,12 @@
       <dependency>
         <groupId>com.sun.mail</groupId>
         <artifactId>jakarta.mail</artifactId>
-        <version>2.0.1</version>
+        <version>2.0.2</version>
       </dependency>
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <version>3.17.0</version>
+        <version>3.22.0</version>
       </dependency>
       <!-- HDFS -->
       <dependency>
@@ -495,38 +475,35 @@
       <dependency>
         <groupId>org.apache.ftpserver</groupId>
         <artifactId>ftpserver-core</artifactId>
-        <version>1.2.0</version>
+        <version>1.2.1</version>
       </dependency>
       <dependency>
         <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-api</artifactId>
-        <version>${slf4j.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>jcl-over-slf4j</artifactId>
+        <artifactId>slf4j-bom</artifactId>
+        <type>pom</type>
+        <scope>import</scope>
         <version>${slf4j.version}</version>
       </dependency>
       <!-- Test SFTP with Apache SSHd Server (MINA) -->
       <dependency>
         <groupId>org.apache.sshd</groupId>
         <artifactId>sshd-core</artifactId>
-        <version>0.8.0</version>
+        <version>${mina.sshd.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.sshd</groupId>
+        <artifactId>sshd-sftp</artifactId>
+        <version>${mina.sshd.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.mina</groupId>
         <artifactId>mina-core</artifactId>
-        <version>2.1.10</version>
-      </dependency>
-      <dependency>
-        <groupId>org.bouncycastle</groupId>
-        <artifactId>bcprov-jdk16</artifactId>
-        <version>1.46</version>
+        <version>2.2.10</version>
       </dependency>
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-        <version>2.18.0</version>
+        <version>2.22.0</version>
       </dependency>
       <!-- Test HTTP with Apache HttpComponent Core -->
       <dependency>
@@ -554,6 +531,13 @@
         <artifactId>jackrabbit-standalone-components</artifactId>
         <version>${jackrabbit2.version}</version>
         <scope>test</scope>
+        <exclusions>
+          <exclusion>
+            <!-- JLine brings in JUnit 3, but our tests use JUnit Jupiter. -->
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
       <dependency>
         <groupId>org.apache.logging.log4j</groupId>
@@ -561,6 +545,14 @@
         <version>${log4j2.version}</version>
         <scope>import</scope>
         <type>pom</type>
+      </dependency>
+      <!-- Import after the logging BOMs so their SLF4J and Log4j versions take precedence. -->
+      <dependency>
+        <groupId>org.apache.httpcomponents.core5</groupId>
+        <artifactId>httpcore5-bom</artifactId>
+        <version>${httpcore5.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
       <!-- HDFS test dependencies -->
       <dependency>
@@ -602,7 +594,6 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
-
   <distributionManagement>
     <site>
       <id>commons.site</id>
@@ -610,7 +601,10 @@
       <url>scm:svn:${commons.scmPubUrl}</url>
     </site>
   </distributionManagement>
-
+  <ciManagement>
+    <system>GitHub</system>
+    <url>https://github.com/apache/commons-vfs/actions</url>
+  </ciManagement>
   <!-- Releasing VFS as a multi-module build with binary artifacts is somewhat painful. This profile hooks into the commons-parent
     and the apache-pom to get the build done and then uses the assembly to package it up. -->
   <profiles>
@@ -650,12 +644,54 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
               <!-- For AbstractTestSuite output of debug information. -->
-              <!-- ${argLine} must be there for JaCoCo. -->
-              <argLine>${argLine} --add-opens java.base/java.lang=ALL-UNNAMED</argLine>
+              <!-- @{argLine} must be there for JaCoCo. -->
+              <argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED</argLine>
             </configuration>
           </plugin>
         </plugins>
       </build>
+    </profile>
+    <profile>
+      <id>java28</id>
+      <activation>
+        <jdk>[28,)</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <!-- For Mockito/Objenesis on Java 28 and later. -->
+              <argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED -Djdk.reflect.allowNonSerializableConstruction=true</argLine>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>java8</id>
+      <activation>
+        <jdk>1.8</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-checkstyle-plugin</artifactId>
+            <configuration>
+              <configLocation>${commons.parent.dir}/checkstyle-java8.xml</configLocation>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>alpha-beta</id>
+      <properties>
+        <httpcore5.version>5.5</httpcore5.version>
+        <httpclient5.version>5.7-alpha1</httpclient5.version>
+      </properties>
     </profile>
   </profiles>
   <developers>

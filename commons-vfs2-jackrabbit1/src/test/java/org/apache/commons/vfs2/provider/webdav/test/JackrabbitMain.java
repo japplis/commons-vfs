@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -232,7 +232,7 @@ final class JackrabbitMain {
                 if (host == null) {
                     host = "localhost";
                 }
-                message("Apache Jackrabbit is now running at " + "http://" + host + ":" + connector.getPort() + "/");
+                message("Apache Jackrabbit is now running at http://" + host + ":" + connector.getPort() + "/");
             } catch (final Throwable t) {
                 System.err.println("Unable to start the server: " + t.getMessage());
                 System.exit(1);

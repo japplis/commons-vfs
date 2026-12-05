@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -139,6 +139,7 @@ public class DefaultFileSystemManager implements FileSystemManager {
      * The cache strategy
      */
     private CacheStrategy fileCacheStrategy;
+
     /**
      * Class which decorates all returned fileObjects
      */
@@ -304,7 +305,7 @@ public class DefaultFileSystemManager implements FileSystemManager {
     /**
      * Adds a scheme.
      *
-     * @param rootUri the URI containing the scheme to add.
+     * @param rootUri The URI containing the scheme to add.
      */
     protected void addVirtualFileSystemScheme(String rootUri) {
         if (rootUri.indexOf(':') != -1) {
@@ -595,15 +596,15 @@ public class DefaultFileSystemManager implements FileSystemManager {
     /**
      * Gets the logger used by this manager.
      *
-     * @return the Logger.
+     * @return The Logger.
      */
     protected Log getLogger() {
         return log;
     }
 
     /**
-     * @param scheme the scheme for which we want to get the list af registered providers.
-     * @return the registered FileOperationProviders for the specified scheme. If there were no providers registered for
+     * @param scheme The scheme for which we want to get the list af registered providers.
+     * @return The registered FileOperationProviders for the specified scheme. If there were no providers registered for
      *         the scheme, it returns null.
      *
      * @throws FileSystemException if an error occurs.
@@ -891,9 +892,9 @@ public class DefaultFileSystemManager implements FileSystemManager {
     /**
      * Resolves a name, relative to the root.
      *
-     * @param base the base file name
-     * @param name the name
-     * @param scope the {@link NameScope}
+     * @param base The base file name
+     * @param name The name
+     * @param scope The {@link NameScope}
      * @return The FileName of the file.
      * @throws FileSystemException if an error occurs.
      */
@@ -1189,7 +1190,7 @@ public class DefaultFileSystemManager implements FileSystemManager {
      * Converts a local file into a {@link FileObject}.
      *
      * @param file The input File.
-     * @return the created FileObject
+     * @return The created FileObject
      * @throws FileSystemException if an error occurs creating the file.
      */
     @Override

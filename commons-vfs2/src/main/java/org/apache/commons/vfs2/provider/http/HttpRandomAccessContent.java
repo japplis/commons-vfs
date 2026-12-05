@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 
 import org.apache.commons.httpclient.methods.GetMethod;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.vfs2.FileSystemException;
 import org.apache.commons.vfs2.provider.AbstractRandomAccessStreamContent;
 import org.apache.commons.vfs2.util.MonitorInputStream;
@@ -36,6 +37,9 @@ import org.apache.commons.vfs2.util.RandomAccessMode;
 @Deprecated
 final class HttpRandomAccessContent<FS extends HttpFileSystem> extends AbstractRandomAccessStreamContent {
 
+    /**
+     * The random access file pointer.
+     */
     protected long filePointer;
 
     private final HttpFileObject<FS> fileObject;
@@ -78,10 +82,23 @@ final class HttpRandomAccessContent<FS extends HttpFileSystem> extends AbstractR
         monitorInputStream = new HttpFileObject.HttpInputStream(getMethod);
         // If the range request was ignored
         if (status == HttpURLConnection.HTTP_OK) {
-            final long skipped = monitorInputStream.skip(filePointer);
-            if (skipped != filePointer) {
-                throw new FileSystemException("vfs.provider.http/get-range.error", fileObject.getName(),
-                        Long.valueOf(filePointer), Integer.valueOf(status));
+            try {
+                final long skipped = IOUtils.skip(monitorInputStream, filePointer);
+                if (skipped != filePointer) {
+                    throw new FileSystemException("vfs.provider.http/get-range.error", fileObject.getName(),
+                            Long.valueOf(filePointer), Integer.valueOf(status));
+                }
+            } catch (final IOException e) {
+                try {
+                    IOUtils.closeQuietly(monitorInputStream, closeException -> {
+                        if (closeException != e) {
+                            e.addSuppressed(closeException);
+                        }
+                    });
+                } finally {
+                    monitorInputStream = null;
+                }
+                throw e;
             }
         }
         dataInputStream = new DataInputStream(new FilterInputStream(monitorInputStream) {

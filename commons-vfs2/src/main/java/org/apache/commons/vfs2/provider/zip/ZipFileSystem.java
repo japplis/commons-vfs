@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.commons.vfs2.Capability;
@@ -101,8 +102,8 @@ public class ZipFileSystem extends AbstractFileSystem {
     /**
      * Creates a Zip file.
      *
-     * @param file the underlying file.
-     * @return a Zip file.
+     * @param file The underlying file.
+     * @return A Zip file.
      * @throws FileSystemException if a file system error occurs.
      */
     protected ZipFile createZipFile(final File file) throws FileSystemException {
@@ -116,9 +117,9 @@ public class ZipFileSystem extends AbstractFileSystem {
     /**
      * Creates a new Zip file object.
      *
-     * @param fileName the underlying file.
-     * @param entry the Zip entry.
-     * @return a new ZipFileObject.
+     * @param fileName The underlying file.
+     * @param entry The Zip entry.
+     * @return A new ZipFileObject.
      * @throws FileSystemException if a file system error occurs.
      */
     protected ZipFileObject createZipFileObject(final AbstractFileName fileName, final ZipEntry entry) throws FileSystemException {
@@ -129,10 +130,8 @@ public class ZipFileSystem extends AbstractFileSystem {
     protected void doCloseCommunicationLink() {
         // Release the zip file
         try {
-            if (zipFile != null) {
-                zipFile.close();
-                zipFile = null;
-            }
+            IOUtils.close(zipFile);
+            zipFile = null;
         } catch (final IOException e) {
             // getLogger().warn("vfs.provider.zip/close-zip-file.error :" + file, e);
             VfsLog.warn(getLogger(), LOG, "vfs.provider.zip/close-zip-file.error :" + file, e);
@@ -142,7 +141,7 @@ public class ZipFileSystem extends AbstractFileSystem {
     /**
      * Gets the Charset, defaults to {@link StandardCharsets#UTF_8}, the value used in {@link ZipFile}.
      *
-     * @return the Charset.
+     * @return The Charset.
      */
     protected Charset getCharset() {
         return charset;
@@ -159,7 +158,7 @@ public class ZipFileSystem extends AbstractFileSystem {
     /**
      * Gets the zip file.
      *
-     * @return the zip file.
+     * @return The zip file.
      * @throws FileSystemException if a file system error occurs.
      */
     protected ZipFile getZipFile() throws FileSystemException {

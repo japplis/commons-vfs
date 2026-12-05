@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -38,9 +38,9 @@ public interface FileOperationProvider {
     /**
      * Gather available operations for the specified FileObject and put them into specified operationsList.
      *
-     * @param operationsList the list of available operations for the specified FileObject. The operationList contains
+     * @param operationsList The list of available operations for the specified FileObject. The operationList contains
      *            classes of available operations, e.g. Class objects.
-     * @param file the FileObject for which we want to get the list of available operations.
+     * @param file The FileObject for which we want to get the list of available operations.
      * @throws FileSystemException if list of operations cannot be retrieved.
      */
     void collectOperations(Collection<Class<? extends FileOperation>> operationsList, FileObject file) throws FileSystemException;
@@ -48,9 +48,9 @@ public interface FileOperationProvider {
     /**
      * Gets implementation for a given FileObject and FileOperation interface.
      *
-     * @param file the FileObject for which we need an operation.
-     * @param operationClass the Class which instance we are needed.
-     * @return the required operation instance.
+     * @param file The FileObject for which we need an operation.
+     * @param operationClass The Class which instance we are needed.
+     * @return The required operation instance.
      * @throws FileSystemException if operation cannot be retrieved.
      */
     FileOperation getOperation(FileObject file, Class<? extends FileOperation> operationClass) throws FileSystemException;

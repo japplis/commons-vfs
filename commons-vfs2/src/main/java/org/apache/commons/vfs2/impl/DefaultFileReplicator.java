@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,10 +17,11 @@
 package org.apache.commons.vfs2.impl;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Random;
 
-import org.apache.commons.io.FileUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.commons.vfs2.FileObject;
@@ -68,7 +69,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
     /**
      * Adds a file.
      *
-     * @param file the file to add.
+     * @param file The file to add.
      */
     protected void addFile(final Object file) {
         synchronized (copies) {
@@ -79,7 +80,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
     /**
      * Allocates a new temporary file.
      *
-     * @param baseName the base file name.
+     * @param baseName The base file name.
      * @return The created File.
      * @throws FileSystemException if an error occurs.
      */
@@ -91,7 +92,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
             fileCount++;
         }
 
-        return createAndAddFile(tempDir, actualBaseName);
+        return createAndAddFile(getTempDir(), actualBaseName);
     }
 
     /**
@@ -119,13 +120,13 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
     /**
      * Adds a file.
      *
-     * @param parent ignored.
-     * @param baseName the base file name.
-     * @return a File.
+     * @param parent The parent directory of the new file.
+     * @param baseName The base file name.
+     * @return A File.
      * @throws FileSystemException if a file system error occurs.
      */
     protected File createAndAddFile(final File parent, final String baseName) throws FileSystemException {
-        final File file = createFile(tempDir, baseName);
+        final File file = createFile(parent, baseName);
         // Keep track to delete later
         addFile(file);
         return file;
@@ -147,7 +148,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
      * Create the temporary file name.
      *
      * @param baseName The base to prepend to the file name being created.
-     * @return the name of the File.
+     * @return The name of the File.
      */
     protected String createFilename(final String baseName) {
         // BUG29007
@@ -177,10 +178,40 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
     /**
      * Gets the file count.
      *
-     * @return the file count.
+     * @return The file count.
      */
     protected long getFilecount() {
         return fileCount;
+    }
+
+    /**
+     * Gets the directory that holds the replicated files, creating it on first use.
+     * <p>
+     * Unless a directory was supplied to {@link #DefaultFileReplicator(File)}, the directory is created with
+     * {@link Files#createTempDirectory(String, java.nio.file.attribute.FileAttribute...)}, which picks an
+     * unpredictable name and, on POSIX file systems, restricts it to the owner.
+     * </p>
+     *
+     * @return the directory that holds the replicated files.
+     * @throws FileSystemException if the directory cannot be created.
+     */
+    private synchronized File getTempDir() throws FileSystemException {
+        if (tempDir == null) {
+            try {
+                tempDir = Files.createTempDirectory("vfs_cache").toFile().getAbsoluteFile();
+            } catch (final IOException e) {
+                throw new FileSystemException("vfs.impl/init-replicator.error", e);
+            }
+        }
+
+        if (!tempDirMessageLogged) {
+            final String message = Messages.getString("vfs.impl/temp-dir.debug", tempDir);
+            VfsLog.debug(getLogger(), log, message);
+
+            tempDirMessageLogged = true;
+        }
+
+        return tempDir;
     }
 
     /**
@@ -190,18 +221,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
      */
     @Override
     public void init() throws FileSystemException {
-        if (tempDir == null) {
-            tempDir = new File(FileUtils.getTempDirectoryPath(), "vfs_cache").getAbsoluteFile();
-        }
-
         fileCount = RANDOM.nextInt() & MASK;
-
-        if (!tempDirMessageLogged) {
-            final String message = Messages.getString("vfs.impl/temp-dir.debug", tempDir);
-            VfsLog.debug(getLogger(), log, message);
-
-            tempDirMessageLogged = true;
-        }
     }
 
     /**
@@ -209,7 +229,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
      * <p>
      * Notice: The system awaits that the returning object can be cast to a {@link File}.
      *
-     * @return the File that was removed.
+     * @return The File that was removed.
      */
     protected Object removeFile() {
         synchronized (copies) {
@@ -233,7 +253,7 @@ public class DefaultFileReplicator extends AbstractVfsComponent implements FileR
      *
      * @param srcFile The file to copy.
      * @param selector The FileSelector.
-     * @return the created File.
+     * @return The created File.
      * @throws FileSystemException if an error occurs copying the file.
      */
     @Override

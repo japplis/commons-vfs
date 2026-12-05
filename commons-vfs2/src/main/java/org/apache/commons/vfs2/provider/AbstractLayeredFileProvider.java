@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -38,7 +38,7 @@ public abstract class AbstractLayeredFileProvider extends AbstractFileProvider {
      * Creates a layered file system.
      *
      * @param scheme The protocol to use.
-     * @param file a FileObject.
+     * @param file A FileObject.
      * @param fileSystemOptions Options to access the FileSystem.
      * @return A FileObject associated with the new FileSystem.
      * @throws FileSystemException if an error occurs.

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -45,8 +45,8 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileSystem the file system.
-     * @param fileName the file name.
+     * @param fileSystem The file system.
+     * @param fileName The file name.
      */
     protected UrlFileObject(final UrlFileSystem fileSystem, final AbstractFileName fileName) {
         super(fileName, fileSystem);
@@ -55,14 +55,13 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
     /**
      * Creates a URL from the given file name.
      *
-     * @param name the file name.
-     * @return a new URL.
-     * @throws IOException if an I/O error occurs.
+     * @param name The file name.
+     * @return A new URL.
+     * @throws IOException Thrown if an I/O error occurs.
      */
     protected URL createURL(final FileName name) throws IOException {
         if (name instanceof URLFileName) {
             final URLFileName urlName = (URLFileName) getName();
-
             // TODO: charset
             return new URL(urlName.getURIEncoded(null));
         }
@@ -87,9 +86,12 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
     @Override
     protected long doGetContentSize() throws Exception {
         final URLConnection conn = url.openConnection();
-        try (InputStream unused = conn.getInputStream()) {
-            return conn.getContentLength();
+        // Use HEAD for HTTP to avoid downloading body and to avoid Java 8 KeepAliveStream issues
+        if (conn instanceof HttpURLConnection) {
+            ((HttpURLConnection) conn).setRequestMethod("HEAD");
         }
+        conn.connect();
+        return conn.getContentLengthLong();
     }
 
     /**
@@ -97,7 +99,12 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
      */
     @Override
     protected InputStream doGetInputStream(final int bufferSize) throws Exception {
-        return url.openStream();
+        final URLConnection conn = url.openConnection();
+        if (conn instanceof HttpURLConnection) {
+            // Disable keep-alive for Java 8 to avoid Stream closed issues on subsequent metadata calls
+            conn.setRequestProperty("Connection", "close");
+        }
+        return conn.getInputStream();
     }
 
     /**
@@ -106,9 +113,11 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
     @Override
     protected long doGetLastModifiedTime() throws Exception {
         final URLConnection conn = url.openConnection();
-        try (InputStream unused = conn.getInputStream()) {
-            return conn.getLastModified();
+        if (conn instanceof HttpURLConnection) {
+            ((HttpURLConnection) conn).setRequestMethod("HEAD");
         }
+        conn.connect();
+        return conn.getLastModified();
     }
 
     /**
@@ -119,17 +128,20 @@ public class UrlFileObject extends AbstractFileObject<UrlFileSystem> {
         try {
             // Attempt to connect & check status
             final URLConnection conn = url.openConnection();
-            try (InputStream unused = conn.getInputStream()) {
-                if (conn instanceof HttpURLConnection) {
-                    final int status = ((HttpURLConnection) conn).getResponseCode();
-                    // 200 is good, maybe add more later...
-                    if (HttpURLConnection.HTTP_OK != status) {
-                        return FileType.IMAGINARY;
-                    }
-                }
-
-                return FileType.FILE;
+            if (conn instanceof HttpURLConnection) {
+                ((HttpURLConnection) conn).setRequestMethod("HEAD");
+                // Disable keep-alive for Java 8 to avoid Stream closed issues
+                conn.setRequestProperty("Connection", "close");
             }
+            conn.connect();
+            if (conn instanceof HttpURLConnection) {
+                final int status = ((HttpURLConnection) conn).getResponseCode();
+                // 200 is good, maybe add more later...
+                if (HttpURLConnection.HTTP_OK != status) {
+                    return FileType.IMAGINARY;
+                }
+            }
+            return FileType.FILE;
         } catch (final FileNotFoundException e) {
             return FileType.IMAGINARY;
         }

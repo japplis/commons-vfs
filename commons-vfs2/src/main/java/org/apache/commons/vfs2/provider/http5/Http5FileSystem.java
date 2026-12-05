@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -88,16 +88,14 @@ public class Http5FileSystem extends AbstractFileSystem {
     @Override
     protected void doCloseCommunicationLink() {
         if (httpClient instanceof Closeable) {
-            // TODO "Error closing HttpClient" Commons IO
-            // Uncheck.run(() -> ((Closeable) httpClient).close(), () -> "Error closing HttpClient");
-            Uncheck.run(() -> ((Closeable) httpClient).close());
+            Uncheck.run(() -> ((Closeable) httpClient).close(), () -> "Error closing HttpClient");
         }
     }
 
     /**
      * Gets the internal {@link HttpClient} instance.
      *
-     * @return the internal {@link HttpClient} instance
+     * @return The internal {@link HttpClient} instance
      */
     protected HttpClient getHttpClient() {
         return httpClient;
@@ -106,7 +104,7 @@ public class Http5FileSystem extends AbstractFileSystem {
     /**
      * Gets the internal {@link HttpClientContext} instance.
      *
-     * @return the internal {@link HttpClientContext} instance
+     * @return The internal {@link HttpClientContext} instance
      */
     protected HttpClientContext getHttpClientContext() {
         return httpClientContext;
@@ -115,7 +113,7 @@ public class Http5FileSystem extends AbstractFileSystem {
     /**
      * Gets the internal base {@code URI} instance.
      *
-     * @return the internal base {@code URI} instance
+     * @return The internal base {@code URI} instance
      */
     protected URI getInternalBaseURI() {
         return internalBaseURI;

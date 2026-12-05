@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -41,9 +41,9 @@ public class ZipFileObject extends AbstractFileObject<ZipFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
+     * @param fileName The file name.
      * @param entry The zip entry.
-     * @param fileSystem the file system.
+     * @param fileSystem The file system.
      * @param zipExists whether the zip file exists.
      */
     protected ZipFileObject(final AbstractFileName fileName, final ZipEntry entry, final ZipFileSystem fileSystem, final boolean zipExists) {

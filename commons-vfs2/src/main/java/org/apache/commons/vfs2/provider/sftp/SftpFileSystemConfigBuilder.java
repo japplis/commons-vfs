@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -55,8 +55,8 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
         }
 
         @Override
-        public int compareTo(final ProxyType pType) {
-            return proxyType.compareTo(pType.proxyType);
+        public int compareTo(final ProxyType other) {
+            return proxyType.compareTo(other.proxyType);
         }
 
         @Override
@@ -71,7 +71,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
         }
 
         /**
-         * @return a hash code value for this object.
+         * @return A hash code value for this object.
          * @since 2.0
          */
         @Override
@@ -136,7 +136,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
     /**
      * Gets the singleton builder.
      *
-     * @return the singleton builder.
+     * @return The singleton builder.
      */
     public static SftpFileSystemConfigBuilder getInstance() {
         return BUILDER;
@@ -166,7 +166,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the config repository.
      *
      * @param options The FileSystem options.
-     * @return the ConfigRepository
+     * @return The ConfigRepository
      */
     public ConfigRepository getConfigRepository(final FileSystemOptions options) {
         return getParam(options, CONFIG_REPOSITORY);
@@ -202,7 +202,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the file name encoding.
      *
      * @param options The FileSystem options.
-     * @return the file name encoding
+     * @return The file name encoding
      */
     public String getFileNameEncoding(final FileSystemOptions options) {
         return this.getString(options, ENCODING);
@@ -215,7 +215,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </p>
      *
      * @param options The FileSystem options.
-     * @return the array of identity Files.
+     * @return The array of identity Files.
      * @see #setIdentities
      * @deprecated As of 2.1 use {@link #getIdentityInfo(FileSystemOptions)}
      */
@@ -232,7 +232,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the identity infos.
      *
      * @param options The FileSystem options.
-     * @return the array of identity info.
+     * @return The array of identity info.
      * @see #setIdentityInfo
      */
     public IdentityInfo[] getIdentityInfo(final FileSystemOptions options) {
@@ -247,7 +247,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the identity providers.
      *
      * @param options The FileSystem options.
-     * @return the array of identity providers.
+     * @return The array of identity providers.
      * @see #setIdentityProvider
      * @since 2.4
      */
@@ -259,7 +259,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the identity repository factory.
      *
      * @param options The FileSystem options.
-     * @return the IdentityRepositoryFactory
+     * @return The IdentityRepositoryFactory
      */
     public IdentityRepositoryFactory getIdentityRepositoryFactory(final FileSystemOptions options) {
         return getParam(options, IDENTITY_REPOSITORY_FACTORY);
@@ -269,7 +269,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the option value for specific key exchange algorithm.
      *
      * @param options The FileSystem options.
-     * @return the option value for specific key exchange algorithm.
+     * @return The option value for specific key exchange algorithm.
      * @see #setKeyExchangeAlgorithm(FileSystemOptions, String)
      * @since 2.4
      */
@@ -281,7 +281,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the known hosts File.
      *
      * @param options The FileSystem options.
-     * @return the known hosts File.
+     * @return The known hosts File.
      * @see #setKnownHosts
      */
     public File getKnownHosts(final FileSystemOptions options) {
@@ -415,7 +415,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the option value The host key checking.
      *
      * @param options The FileSystem options.
-     * @return the option value The host key checking.
+     * @return The option value The host key checking.
      * @see #setStrictHostKeyChecking(FileSystemOptions, String)
      */
     public String getStrictHostKeyChecking(final FileSystemOptions options) {
@@ -509,7 +509,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      *
      * @param options             The FileSystem options.
      * @param configRepository An config repository.
-     * @see <a href="http://www.jcraft.com/jsch/examples/OpenSSHConfig.java.html">OpenSSHConfig</a>
+     * @see <a href="https://www.jcraft.com/jsch/examples/OpenSSHConfig.java.html">OpenSSHConfig</a>
      */
     public void setConfigRepository(final FileSystemOptions options, final ConfigRepository configRepository) {
         this.setParam(options, CONFIG_REPOSITORY, configRepository);
@@ -612,7 +612,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      *
      * @param options    The FileSystem options.
      * @param factory An identity repository.
-     * @see <a href="http://www.jcraft.com/jsch-agent-proxy/">JSch agent proxy</a>
+     * @see <a href="https://www.jcraft.com/jsch-agent-proxy/">JSch agent proxy</a>
      */
     public void setIdentityRepositoryFactory(final FileSystemOptions options, final IdentityRepositoryFactory factory) {
         this.setParam(options, IDENTITY_REPOSITORY_FACTORY, factory);
@@ -668,7 +668,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the proxy username to use for the SFTP connection.
      *
      * @param options         The FileSystem options.
-     * @param proxyCommand the port
+     * @param proxyCommand The port
      * @see #getProxyOptions
      * @since 2.1
      */
@@ -682,7 +682,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * You MUST also set the proxy port to use the proxy.
      *
      * @param options      The FileSystem options.
-     * @param proxyHost the host
+     * @param proxyHost The host
      * @see #setProxyPort
      */
     public void setProxyHost(final FileSystemOptions options, final String proxyHost) {
@@ -693,7 +693,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the proxy username to use for the SFTP connection.
      *
      * @param options         The FileSystem options.
-     * @param proxyOptions the options
+     * @param proxyOptions The options
      * @see #getProxyOptions
      * @since 2.1
      */
@@ -705,7 +705,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the proxy password to use for the SFTP connection.
      *
      * @param options          The FileSystem options.
-     * @param proxyPassword the username used to connect to the proxy
+     * @param proxyPassword The username used to connect to the proxy
      * @see #getProxyPassword
      * @since 2.1
      */
@@ -720,7 +720,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </p>
      *
      * @param options      The FileSystem options.
-     * @param proxyPort the port
+     * @param proxyPort The port
      * @see #setProxyHost
      */
     public void setProxyPort(final FileSystemOptions options, final int proxyPort) {
@@ -739,7 +739,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </ul>
      *
      * @param options      The FileSystem options.
-     * @param proxyType the type of the proxy to use.
+     * @param proxyType The type of the proxy to use.
      */
     public void setProxyType(final FileSystemOptions options, final ProxyType proxyType) {
         this.setParam(options, PROXY_TYPE, proxyType);
@@ -749,7 +749,7 @@ public final class SftpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the proxy username to use for the SFTP connection.
      *
      * @param options      The FileSystem options.
-     * @param proxyUser the username used to connect to the proxy
+     * @param proxyUser The username used to connect to the proxy
      * @see #getProxyUser
      * @since 2.1
      */

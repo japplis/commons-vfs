@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,18 +17,19 @@
 package org.apache.commons.vfs2;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 
-import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test cases for getting and setting file last modified time.
  */
-public class LastModifiedTests extends AbstractProviderTestCase {
+public class LastModifiedTests extends AbstractProviderTest {
 
     protected static final Duration ONE_DAY = Duration.ofDays(1);
 
@@ -39,7 +40,7 @@ public class LastModifiedTests extends AbstractProviderTestCase {
         // getLastModTimeAccuracy() is not accurate
         final long actualDelta = Math.abs(expectedMillis - actualMillis);
         if (actualDelta > Math.max(deltaMillis, 1000)) {
-            Assertions.fail(String.format("%s expected=%,d (%s), actual=%,d (%s), expected delta=%,d millis, actual delta=%,d millis", message,
+            fail(String.format("%s expected=%,d (%s), actual=%,d (%s), expected delta=%,d millis, actual delta=%,d millis", message,
                     Long.valueOf(expectedMillis), new Date(expectedMillis).toString(), Long.valueOf(actualMillis), new Date(actualMillis).toString(),
                     Long.valueOf(deltaMillis), Long.valueOf(actualDelta)));
         }
@@ -48,7 +49,7 @@ public class LastModifiedTests extends AbstractProviderTestCase {
     protected void assertEqualMillis(final String message, final long expectedMillis, final long actualMillis) {
         if (expectedMillis != actualMillis) {
             final long delta = Math.abs(expectedMillis - actualMillis);
-            Assertions.fail(String.format("%s expected=%,d (%s), actual=%,d (%s), delta=%,d millis", message, Long.valueOf(expectedMillis),
+            fail(String.format("%s expected=%,d (%s), actual=%,d (%s), delta=%,d millis", message, Long.valueOf(expectedMillis),
                     new Date(expectedMillis).toString(), Long.valueOf(actualMillis), new Date(actualMillis).toString(), delta));
         }
     }
@@ -72,9 +73,9 @@ public class LastModifiedTests extends AbstractProviderTestCase {
         final long lastModTimeAccuracyMillis = (long) file.getFileSystem().getLastModTimeAccuracy();
         // System.out.println("Accuracy on " + file.getFileSystem().getRootURI() + " is " + lastModTimeAccuracy + " as
         // told by " + file.getFileSystem().getClass().getCanonicalName());
-        assertTrue("Accuracy must be positive", lastModTimeAccuracyMillis >= 0);
+        assertTrue(lastModTimeAccuracyMillis >= 0, "Accuracy must be positive");
         // just any sane limit
-        assertTrue("Accuracy must be < 2m", lastModTimeAccuracyMillis < Duration.ofMinutes(2).toMillis());
+        assertTrue(lastModTimeAccuracyMillis < Duration.ofMinutes(2).toMillis(), "Accuracy must be < 2m");
     }
 
     /**

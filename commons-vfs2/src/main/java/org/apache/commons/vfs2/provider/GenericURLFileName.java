@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -66,7 +66,7 @@ public class GenericURLFileName extends GenericFileName {
     /**
      * Appends query string to the uri.
      *
-     * @return the uri
+     * @return The uri
      */
     @Override
     protected String createURI() {
@@ -85,7 +85,7 @@ public class GenericURLFileName extends GenericFileName {
     /**
      * Gets the path and query string e.g. /path/servlet?param1=true.
      *
-     * @return the path and its query string
+     * @return The path and its query string
      */
     public String getPathQuery() {
         final StringBuilder sb = new StringBuilder(BUFFER_SIZE);
@@ -99,7 +99,7 @@ public class GenericURLFileName extends GenericFileName {
     /**
      * Gets the path encoded suitable for url like file system e.g. (http, webdav).
      *
-     * @param charset the charset used for the path encoding
+     * @param charset The charset used for the path encoding
      * @return The encoded path.
      * @throws FileSystemException If some other error occurs.
      */
@@ -125,7 +125,7 @@ public class GenericURLFileName extends GenericFileName {
     /**
      * Gets the query string.
      *
-     * @return the query string part of the file name
+     * @return The query string part of the file name
      */
     public String getQueryString() {
         return queryString;

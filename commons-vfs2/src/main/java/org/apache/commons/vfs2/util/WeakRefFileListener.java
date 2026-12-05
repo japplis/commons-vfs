@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -60,8 +60,8 @@ public class WeakRefFileListener implements FileListener {
     /**
      * Constructs a new instance.
      *
-     * @param file the file object.
-     * @param listener the file listener.
+     * @param file The file object.
+     * @param listener The file listener.
      */
     protected WeakRefFileListener(final FileObject file, final FileListener listener) {
         fs = file.getFileSystem();
@@ -76,7 +76,7 @@ public class WeakRefFileListener implements FileListener {
      * </p>
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileChanged(final FileChangeEvent event) throws Exception {
@@ -90,7 +90,7 @@ public class WeakRefFileListener implements FileListener {
      * Called when a file is created.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileCreated(final FileChangeEvent event) throws Exception {
@@ -104,7 +104,7 @@ public class WeakRefFileListener implements FileListener {
      * Called when a file is deleted.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileDeleted(final FileChangeEvent event) throws Exception {
@@ -119,7 +119,7 @@ public class WeakRefFileListener implements FileListener {
      * listeners.
      *
      * @return The FileListener.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected FileListener getListener() throws Exception {
         final FileListener listener = this.listener.get();

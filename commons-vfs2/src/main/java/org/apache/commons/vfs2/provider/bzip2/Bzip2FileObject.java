@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -44,8 +44,8 @@ public class Bzip2FileObject extends CompressedFileFileObject<Bzip2FileSystem> {
      *
      * @param name Unused.
      * @param inputStream The input stream to wrap.
-     * @return a new compressor input stream.
-     * @throws IOException if the stream content is malformed or an I/O error occurs.
+     * @return A new compressor input stream.
+     * @throws IOException Thrown if the stream content is malformed or an I/O error occurs.
      */
     public static InputStream wrapInputStream(final String name, final InputStream inputStream) throws IOException {
         return new BZip2CompressorInputStream(inputStream);
@@ -54,9 +54,9 @@ public class Bzip2FileObject extends CompressedFileFileObject<Bzip2FileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param container the container.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param container The container.
+     * @param fileSystem The file system.
      */
     protected Bzip2FileObject(final AbstractFileName fileName, final FileObject container, final Bzip2FileSystem fileSystem) {
         super(fileName, container, fileSystem);

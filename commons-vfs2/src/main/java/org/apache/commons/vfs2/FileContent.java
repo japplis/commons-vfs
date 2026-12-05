@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -86,7 +86,7 @@ public interface FileContent extends Closeable {
      * Returns the content of a file as a byte array.
      *
      * @return The content as a byte array.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.4
      */
     default byte[] getByteArray() throws IOException {
@@ -118,7 +118,7 @@ public interface FileContent extends Closeable {
     /**
      * Gets the content info. e.g. type, encoding, ...
      *
-     * @return the FileContentInfo
+     * @return The FileContentInfo
      * @throws FileSystemException if an error occurs.
      */
     FileContentInfo getContentInfo() throws FileSystemException;
@@ -259,7 +259,7 @@ public interface FileContent extends Closeable {
      * </p>
      *
      * @param mode The mode to use to access the file.
-     * @return the stream for reading and writing the file's content.
+     * @return The stream for reading and writing the file's content.
      * @throws FileSystemException If the file is read-only, or is being read, or is being written, or on error opening
      *         the stream.
      */
@@ -278,7 +278,7 @@ public interface FileContent extends Closeable {
      *
      * @param charset The file character set, may be null.
      * @return The content as a byte array.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.4
      */
     default String getString(final Charset charset) throws IOException {
@@ -290,7 +290,7 @@ public interface FileContent extends Closeable {
      *
      * @param charset The file character set, may be null.
      * @return The content as a byte array.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.4
      */
     default String getString(final String charset) throws IOException {
@@ -356,8 +356,8 @@ public interface FileContent extends Closeable {
      * Writes this content to another FileContent.
      *
      * @param output The target OutputStream.
-     * @throws IOException if an error occurs writing the content.
-     * @return the total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
+     * @return The total number of bytes written
      * @since 2.1
      */
     long write(FileContent output) throws IOException;
@@ -366,8 +366,8 @@ public interface FileContent extends Closeable {
      * Writes this content to another FileObject.
      *
      * @param file The target FileObject.
-     * @throws IOException if an error occurs writing the content.
-     * @return the total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
+     * @return The total number of bytes written
      * @since 2.1
      */
     long write(FileObject file) throws IOException;
@@ -376,8 +376,8 @@ public interface FileContent extends Closeable {
      * Writes this content to an OutputStream.
      *
      * @param output The target OutputStream.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the content.
+     * @return The total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
      * @since 2.1
      */
     long write(OutputStream output) throws IOException;
@@ -387,8 +387,8 @@ public interface FileContent extends Closeable {
      *
      * @param output The target OutputStream.
      * @param bufferSize The buffer size to write data chunks.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the file.
+     * @return The total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the file.
      * @since 2.1
      */
     long write(OutputStream output, int bufferSize) throws IOException;

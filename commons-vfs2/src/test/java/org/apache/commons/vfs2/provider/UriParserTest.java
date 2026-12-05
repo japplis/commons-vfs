@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -18,6 +18,7 @@ package org.apache.commons.vfs2.provider;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import org.apache.commons.vfs2.FileSystemException;
@@ -53,6 +54,52 @@ public class UriParserTest {
     @Test
     public void testColonNotFollowedBySlash() {
         assertEquals("file", UriParser.extractScheme(schemes, "file:user/subdir/some/path/some:file"));
+    }
+
+    @Test
+    public void testDecodeAcceptsAsciiHexDigits() throws FileSystemException {
+        // Valid ASCII escapes still decode, both letter cases.
+        assertEquals("../", UriParser.decode("%2e%2E%2f"));
+        assertEquals("Az", UriParser.decode("%41%7a"));
+    }
+
+    @Test
+    public void testDecodePercentInsideBracketsAfterDoubleSlashInPath() throws FileSystemException {
+        assertEquals("file:/a//[inside%text]",
+                UriParser.decode("file:/a//[inside%25text]"));
+        assertEquals("/a//outside%text[inside%text]tail",
+                UriParser.decode("/a//outside%25text[inside%25text]tail"));
+        assertEquals("ftp://host/redirect=http://other/[inside%text]",
+                UriParser.decode("ftp://host/redirect=http://other/[inside%25text]"));
+    }
+
+    @Test
+    public void testDecodePercentInsideBracketsInPath() throws FileSystemException {
+        assertEquals("/outside%text[inside%text]tail",
+                UriParser.decode("/outside%25text[inside%25text]tail"));
+        assertEquals("file:///outside%text[inside%text]tail",
+                UriParser.decode("file:///outside%25text[inside%25text]tail"));
+        assertEquals("ftp://host/outside%text[inside%text]tail",
+                UriParser.decode("ftp://host/outside%25text[inside%25text]tail"));
+    }
+
+    @Test
+    public void testDecodePreservesPercentInsideIPv6Host() throws FileSystemException {
+        assertEquals("ftp://[fe80::1%25eth0]/path",
+                UriParser.decode("ftp://[fe80::1%25eth0]/path"));
+        assertEquals("//[fe80::1%25eth0]/path",
+                UriParser.decode("//[fe80::1%25eth0]/path"));
+        assertEquals("ftp://[fe80::1%25eth0]/[dir%name]",
+                UriParser.decode("ftp://[fe80::1%25eth0]/[dir%25name]"));
+    }
+
+    @Test
+    public void testDecodeRejectsNonAsciiHexDigits() {
+        // RFC 3986 pct-encoding is ASCII HEXDIG only. Fullwidth "2e2e2f" would otherwise decode to "../".
+        assertThrows(FileSystemException.class, () -> UriParser.decode("%２ｅ%２ｅ%２ｆ"));
+        // A single non-ASCII digit in either nibble is enough to reject: arabic-indic five (U+0665).
+        assertThrows(FileSystemException.class, () -> UriParser.decode("%4٥"));
+        assertThrows(FileSystemException.class, () -> UriParser.decode("%٥5"));
     }
 
     @Test

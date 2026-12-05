@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,15 +16,19 @@
  */
 package org.apache.commons.vfs2;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Path test cases for providers.
  */
-public class PathTests extends AbstractProviderTestCase {
+public class PathTests extends AbstractProviderTest {
 
     /**
      * Returns the capabilities required by the tests of this test case. The tests are not run if the provider being
@@ -46,7 +50,7 @@ public class PathTests extends AbstractProviderTestCase {
         final String pathStr = readFolder.getPath().toString();
         try (FileObject fileObject = getManager().resolveFile(pathStr,
             readFolder.getFileSystem().getFileSystemOptions())) {
-            assertSame("file object", readFolder, fileObject);
+            assertSame(readFolder, fileObject, "file object");
         }
 
         // Try fetching the filesystem root by its Path
@@ -78,12 +82,12 @@ public class PathTests extends AbstractProviderTestCase {
         try (FileObject fileObject = getReadFolder().resolveFile("file with spaces.txt")) {
             final Path path = fileObject.getPath();
             final String string = path.toString();
-            assertTrue(string, string.contains("file%20with%20spaces.txt"));
+            assertTrue(string.contains("file%20with%20spaces.txt"), string);
         }
         try (FileObject fileObject = getReadFolder().resolveFile("file%20with%20spaces.txt")) {
             final Path path = fileObject.getPath();
             final String string = path.toString();
-            assertTrue(string, string.contains("file%20with%20spaces.txt"));
+            assertTrue(string.contains("file%20with%20spaces.txt"), string);
         }
     }
 
@@ -103,9 +107,9 @@ public class PathTests extends AbstractProviderTestCase {
             try (FileObject f1 = getManager().resolveFile(pathStr, options);
                 final FileObject f2 = getManager().resolveFile(pathStr, options)) {
 
-                assertEquals("Two files resolved by URI must be equals on " + pathStr, f1, f2);
-                assertSame("Resolving two times should not produce new filesystem on " + pathStr, f1.getFileSystem(),
-                    f2.getFileSystem());
+                assertEquals(f1, f2, "Two files resolved by URI must be equals on " + pathStr);
+                assertSame(f1.getFileSystem(), f2.getFileSystem(),
+                    "Resolving two times should not produce new filesystem on " + pathStr);
             }
         }
     }

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -35,7 +35,7 @@ public interface VfsComponentContext {
     /**
      * Gets the file system manager for the current context.
      *
-     * @return the file system manager
+     * @return The file system manager
      */
     FileSystemManager getFileSystemManager();
 
@@ -91,7 +91,7 @@ public interface VfsComponentContext {
      * Returns a {@link FileObject} for a local file.
      *
      * @param file The File to convert to a FileObject.
-     * @return the FileObject.
+     * @return The FileObject.
      * @throws FileSystemException if an error occurs.
      */
     FileObject toFileObject(File file) throws FileSystemException;

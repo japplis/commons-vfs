@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -36,7 +36,7 @@ public final class FileObjectUtils {
     /**
      * Null-safe call to {@link FileObject#exists()}.
      *
-     * @param fileObject the file object to test, may be null.
+     * @param fileObject The file object to test, may be null.
      * @return false if {@code fileObject} is null, otherwise, see {@link FileObject#exists()}.
      * @throws FileSystemException On error determining if this file exists.
      * @since 2.4
@@ -73,7 +73,7 @@ public final class FileObjectUtils {
      *
      * @param file Gets the contents of this file object.
      * @return The content as a byte array.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.6.0
      */
     public static byte[] getContentAsByteArray(final FileObject file) throws IOException {
@@ -90,7 +90,7 @@ public final class FileObjectUtils {
      * @param file Gets the contents of this file object.
      * @param charset The file character set, may be null.
      * @return The content as a string.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.4
      */
     public static String getContentAsString(final FileObject file, final Charset charset) throws IOException {
@@ -107,7 +107,7 @@ public final class FileObjectUtils {
      * @param file Gets the contents of this file object.
      * @param charset The file character set, may be null.
      * @return The content as a string.
-     * @throws IOException if the file content cannot be accessed.
+     * @throws IOException Thrown if the file content cannot be accessed.
      * @since 2.4
      */
     public static String getContentAsString(final FileObject file, final String charset) throws IOException {
@@ -143,8 +143,8 @@ public final class FileObjectUtils {
     /**
      * Reads the given file into a new {@link Properties}.
      *
-     * @param fileObject the file to read
-     * @return a new {@link Properties}.
+     * @param fileObject The file to read
+     * @return A new {@link Properties}.
      * @throws IOException On error getting this file's content.
      * @throws FileSystemException On error getting this file's content.
      * @throws IOException On error getting this file's content.
@@ -157,9 +157,9 @@ public final class FileObjectUtils {
     /**
      * Reads the given file into a new given {@link Properties}.
      *
-     * @param fileObject the file to read
-     * @param properties the destination
-     * @return a new {@link Properties}.
+     * @param fileObject The file to read
+     * @param properties The destination
+     * @return A new {@link Properties}.
      * @throws FileSystemException On error getting this file's content.
      * @throws IOException On error getting this file's content.
      * @since 2.4
@@ -195,7 +195,7 @@ public final class FileObjectUtils {
      *
      * @param file The FileObject to write.
      * @param output The OutputStream to write to.
-     * @throws IOException if an error occurs writing the file.
+     * @throws IOException Thrown if an error occurs writing the file.
      * @see FileContent#write(OutputStream)
      * @since 2.6.0
      */

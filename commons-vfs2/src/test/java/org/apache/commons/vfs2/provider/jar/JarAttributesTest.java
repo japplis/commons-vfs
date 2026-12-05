@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -37,7 +37,7 @@ public class JarAttributesTest {
 
     @Test
     public void testAttributes() throws Exception {
-        final FileObject file = JarProviderTestCase.getTestJar(VFS.getManager(), "test.jar");
+        final FileObject file = JarProviderTest.getTestJar(VFS.getManager(), "test.jar");
 
         final Map<String, Object> attributes = file.getContent().getAttributes();
         assertEquals("1.0", attributes.get("Manifest-Version"));
@@ -47,7 +47,7 @@ public class JarAttributesTest {
 
     @Test
     public void testNestedAttributes() throws Exception {
-        final FileObject nested = JarProviderTestCase.getTestJar(VFS.getManager(), "nested.jar");
+        final FileObject nested = JarProviderTest.getTestJar(VFS.getManager(), "nested.jar");
         final FileObject file = nested.resolveFile("test.jar");
 
         final Map<String, Object> attributes = file.getContent().getAttributes();

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -168,12 +168,12 @@ public class Http5FileProvider extends AbstractOriginatingFileProvider {
     }
 
     /**
-     * Create an {@link HttpClient} object for an http4 file system.
+     * Creates an {@link HttpClient} object for an http4 file system.
      *
-     * @param builder Configuration options builder for http4 provider
-     * @param rootName The root path
-     * @param fileSystemOptions The file system options
-     * @return an {@link HttpClient} object
+     * @param builder Configuration options builder for http4 provider.
+     * @param rootName The root path.
+     * @param fileSystemOptions The file system options.
+     * @return An {@link HttpClient} object.
      * @throws FileSystemException if an error occurs.
      */
     protected HttpClient createHttpClient(final Http5FileSystemConfigBuilder builder, final GenericFileName rootName,
@@ -182,13 +182,13 @@ public class Http5FileProvider extends AbstractOriginatingFileProvider {
     }
 
     /**
-     * Create an {@link HttpClientBuilder} object. Invoked by {@link #createHttpClient(Http5FileSystemConfigBuilder, GenericFileName, FileSystemOptions)}.
+     * Creates an {@link HttpClientBuilder} object. Invoked by {@link #createHttpClient(Http5FileSystemConfigBuilder, GenericFileName, FileSystemOptions)}.
      *
-     * @param builder Configuration options builder for HTTP4 provider
-     * @param rootName The root path
-     * @param fileSystemOptions The FileSystem options
-     * @return an {@link HttpClientBuilder} object
-     * @throws FileSystemException if an error occurs
+     * @param builder Configuration options builder for HTTP4 provider.
+     * @param rootName The root path.
+     * @param fileSystemOptions The FileSystem options.
+     * @return An {@link HttpClientBuilder} object.
+     * @throws FileSystemException if an error occurs.
      */
     protected HttpClientBuilder createHttpClientBuilder(final Http5FileSystemConfigBuilder builder, final GenericFileName rootName,
             final FileSystemOptions fileSystemOptions) throws FileSystemException {
@@ -215,53 +215,39 @@ public class Http5FileProvider extends AbstractOriginatingFileProvider {
     }
 
     /**
-     * Create an {@link HttpClientContext} object for an http4 file system.
+     * Creates an {@link HttpClientContext} object for an http4 file system.
      *
-     * @param builder Configuration options builder for http4 provider
-     * @param rootName The root path
-     * @param fileSystemOptions The FileSystem options
-     * @param authData The {@code UserAuthenticationData} object
-     * @return an {@link HttpClientContext} object
+     * @param builder Configuration options builder for http4 provider.
+     * @param rootName The root path.
+     * @param fileSystemOptions The FileSystem options.
+     * @param authData The {@code UserAuthenticationData} object.
+     * @return An {@link HttpClientContext} object.
      */
     protected HttpClientContext createHttpClientContext(final Http5FileSystemConfigBuilder builder,
             final GenericFileName rootName, final FileSystemOptions fileSystemOptions,
             final UserAuthenticationData authData) {
-
         final HttpClientContext clientContext = HttpClientContext.create();
         final BasicCredentialsProvider credsProvider = new BasicCredentialsProvider();
         clientContext.setCredentialsProvider(credsProvider);
-
-        final String username = UserAuthenticatorUtils.toString(UserAuthenticatorUtils.getData(authData,
-                UserAuthenticationData.USERNAME, UserAuthenticatorUtils.toChar(rootName.getUserName())));
-        final char[] password = UserAuthenticatorUtils.getData(authData,
-                UserAuthenticationData.PASSWORD, UserAuthenticatorUtils.toChar(rootName.getPassword()));
-
-        if (!StringUtils.isEmpty(username)) {
-            // set root port
+        final String userName = UserAuthenticatorUtils.getUserName(rootName, authData);
+        if (!StringUtils.isEmpty(userName)) {
+            final char[] password = UserAuthenticatorUtils.getPasswordChars(rootName, authData);
             credsProvider.setCredentials(new AuthScope(rootName.getHostName(), rootName.getPort()),
-                    new UsernamePasswordCredentials(username, password));
+                    new UsernamePasswordCredentials(userName, password.clone()));
         }
-
         final HttpHost proxyHost = getProxyHttpHost(builder, fileSystemOptions);
-
         if (proxyHost != null) {
             final UserAuthenticator proxyAuth = builder.getProxyAuthenticator(fileSystemOptions);
-
             if (proxyAuth != null) {
                 final UserAuthenticationData proxyAuthData = UserAuthenticatorUtils.authenticate(proxyAuth,
-                    new UserAuthenticationData.Type[] {UserAuthenticationData.USERNAME, UserAuthenticationData.PASSWORD});
-
+                        new UserAuthenticationData.Type[] {UserAuthenticationData.USERNAME, UserAuthenticationData.PASSWORD});
                 if (proxyAuthData != null) {
                     final UsernamePasswordCredentials proxyCreds = new UsernamePasswordCredentials(
-                            UserAuthenticatorUtils.toString(
-                                    UserAuthenticatorUtils.getData(proxyAuthData, UserAuthenticationData.USERNAME, null)),
-                            UserAuthenticatorUtils.getData(proxyAuthData, UserAuthenticationData.PASSWORD, null));
-
+                            UserAuthenticatorUtils.getUserName(null, authData),
+                            UserAuthenticatorUtils.getPassword(null, authData).toCharArray());
                     // set proxy host port
-                    credsProvider.setCredentials(new AuthScope(proxyHost.getHostName(), proxyHost.getPort()),
-                            proxyCreds);
+                    credsProvider.setCredentials(new AuthScope(proxyHost.getHostName(), proxyHost.getPort()), proxyCreds);
                 }
-
                 if (builder.isPreemptiveAuth(fileSystemOptions)) {
                     final AuthCache authCache = new BasicAuthCache();
                     final BasicScheme basicAuth = new BasicScheme();
@@ -270,28 +256,25 @@ public class Http5FileProvider extends AbstractOriginatingFileProvider {
                 }
             }
         }
-
         return clientContext;
     }
 
     private HttpRoutePlanner createHttpRoutePlanner(final Http5FileSystemConfigBuilder builder,
             final FileSystemOptions fileSystemOptions) {
         final HttpHost proxyHost = getProxyHttpHost(builder, fileSystemOptions);
-
         if (proxyHost != null) {
             return new DefaultProxyRoutePlanner(proxyHost);
         }
-
         return new SystemDefaultRoutePlanner(ProxySelector.getDefault());
     }
 
     /**
-     * Create {@link SSLContext} for HttpClient. Invoked by {@link #createHttpClientBuilder(Http5FileSystemConfigBuilder, GenericFileName, FileSystemOptions)}.
+     * Creates {@link SSLContext} for HttpClient. Invoked by {@link #createHttpClientBuilder(Http5FileSystemConfigBuilder, GenericFileName, FileSystemOptions)}.
      *
-     * @param builder Configuration options builder for HTTP4 provider
-     * @param fileSystemOptions The FileSystem options
-     * @return a {@link SSLContext} for HttpClient
-     * @throws FileSystemException if an error occurs
+     * @param builder Configuration options builder for HTTP4 provider.
+     * @param fileSystemOptions The FileSystem options.
+     * @return A {@link SSLContext} for HttpClient.
+     * @throws FileSystemException if an error occurs.
      */
     protected SSLContext createSSLContext(final Http5FileSystemConfigBuilder builder,
             final FileSystemOptions fileSystemOptions) throws FileSystemException {

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -55,7 +55,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Gets the host name.
          *
-         * @return the host name.
+         * @return The host name.
          * @since 2.0
          */
         public String getHostName() {
@@ -65,7 +65,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Gets the user password.
          *
-         * @return the password or null.
+         * @return The password or null.
          * @since 2.0
          */
         public String getPassword() {
@@ -75,7 +75,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Gets the port.
          *
-         * @return the port or -1.
+         * @return The port or -1.
          * @since 2.0
          */
         public int getPort() {
@@ -85,7 +85,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Gets the connection schema.
          *
-         * @return the connection scheme.
+         * @return The connection scheme.
          * @since 2.0
          */
         public String getScheme() {
@@ -95,7 +95,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Gets the user name.
          *
-         * @return the user name or null.
+         * @return The user name or null.
          * @since 2.0
          */
         public String getUserName() {
@@ -105,7 +105,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Sets the host name.
          *
-         * @param hostName the host name.
+         * @param hostName The host name.
          * @since 2.0
          */
         public void setHostName(final String hostName) {
@@ -115,7 +115,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Sets the user password.
          *
-         * @param password the user password.
+         * @param password The user password.
          * @since 2.0
          */
         public void setPassword(final String password) {
@@ -125,7 +125,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Sets the connection port.
          *
-         * @param port the port number or -1.
+         * @param port The port number or -1.
          * @since 2.0
          */
         public void setPort(final int port) {
@@ -135,7 +135,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Sets the connection schema.
          *
-         * @param scheme the connection scheme.
+         * @param scheme The connection scheme.
          * @since 2.0
          */
         public void setScheme(final String scheme) {
@@ -145,7 +145,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
         /**
          * Sets the user name.
          *
-         * @param userName the user name.
+         * @param userName The user name.
          * @since 2.0
          */
         public void setUserName(final String userName) {
@@ -185,7 +185,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
      * Extracts the hostname from a URI.
      *
      * @param name string buffer with the "scheme://[userinfo@]" part has been removed already. Will be modified.
-     * @return the host name or null.
+     * @return The host name or null.
      */
     protected String extractHostName(final StringBuilder name) {
         final int maxlen = name.length();
@@ -344,7 +344,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
      * Extracts the user info from a URI.
      *
      * @param name string buffer with the "scheme://" part has been removed already. Will be modified.
-     * @return the user information up to the '@' or null.
+     * @return The user information up to the '@' or null.
      */
     protected String extractUserInfo(final StringBuilder name) {
         final int maxlen = name.length();
@@ -369,7 +369,7 @@ public class HostFileNameParser extends AbstractFileNameParser {
     /**
      * Gets the default port.
      *
-     * @return the default port.
+     * @return The default port.
      */
     public int getDefaultPort() {
         return defaultPort;

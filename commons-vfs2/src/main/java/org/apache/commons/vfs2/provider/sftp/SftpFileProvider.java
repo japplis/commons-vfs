@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -60,12 +60,9 @@ public class SftpFileProvider extends AbstractOriginatingFileProvider {
         UserAuthenticationData authData = null;
         try {
             authData = UserAuthenticatorUtils.authenticate(fileSystemOptions, AUTHENTICATOR_TYPES);
-
             return SftpClientFactory.createConnection(rootName.getHostName(), rootName.getPort(),
-                    UserAuthenticatorUtils.getData(authData, UserAuthenticationData.USERNAME,
-                            UserAuthenticatorUtils.toChar(rootName.getUserName())),
-                    UserAuthenticatorUtils.getData(authData, UserAuthenticationData.PASSWORD,
-                            UserAuthenticatorUtils.toChar(rootName.getPassword())),
+                    UserAuthenticatorUtils.getUserNameChars(rootName, authData),
+                    UserAuthenticatorUtils.getPasswordChars(rootName, authData),
                     fileSystemOptions);
         } catch (final Exception e) {
             throw new FileSystemException("vfs.provider.sftp/connect.error", rootName, e);

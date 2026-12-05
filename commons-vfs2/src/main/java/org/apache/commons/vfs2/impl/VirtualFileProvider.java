@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -43,7 +43,7 @@ public class VirtualFileProvider extends AbstractVfsContainer {
      * This gets called from DefaultFileManager#_closeFileSystem.
      * </p>
      *
-     * @param fileSystem the file system remembered by this provider.
+     * @param fileSystem The file system remembered by this provider.
      */
     void closeFileSystem(final FileSystem fileSystem) {
         final AbstractFileSystem fs = (AbstractFileSystem) fileSystem;

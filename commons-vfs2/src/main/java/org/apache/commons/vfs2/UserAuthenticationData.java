@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,10 +16,12 @@
  */
 package org.apache.commons.vfs2;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
+
+import org.apache.commons.lang3.ArrayFill;
+import org.apache.commons.lang3.ObjectUtils;
 
 /**
  * Contains various authentication data.
@@ -37,7 +39,7 @@ public class UserAuthenticationData {
         /**
          * Creates a new Type.
          *
-         * @param type the type
+         * @param type The type
          */
         public Type(final String type) {
             this.type = type;
@@ -60,7 +62,8 @@ public class UserAuthenticationData {
         }
 
         /**
-         * @return The hash code.
+         * {@inheritDoc}
+         *
          * @since 2.0
          */
         @Override
@@ -69,6 +72,8 @@ public class UserAuthenticationData {
         }
 
         /**
+         * {@inheritDoc}
+         *
          * @return The type.
          * @since 2.0
          */
@@ -98,18 +103,14 @@ public class UserAuthenticationData {
     }
 
     /**
-     * Deletes all data stored within this authenticator.
+     * Clears all data stored within this authenticator.
      */
     public void cleanup() {
         // step 1: nullify character buffers
         for (final char[] data : authenticationData.values()) {
-            if (data == null) {
-                continue;
-            }
-
-            Arrays.fill(data, (char) 0);
+            ArrayFill.fill(data, (char) 0);
         }
-        // step 2: allow data itself to gc
+        // step 2: allow data itself to GC
         authenticationData.clear();
     }
 
@@ -117,19 +118,19 @@ public class UserAuthenticationData {
      * Gets a data from the collection.
      *
      * @param type The Type to retrieve.
-     * @return a character array containing the data associated with the type.
+     * @return A character array containing the data associated with the type.
      */
     public char[] getData(final Type type) {
         return authenticationData.get(type);
     }
 
     /**
-     * Sets a data to this collection.
+     * Sets a typed char array. The array is cloned before storage.
      *
-     * @param type The Type to add
-     * @param data The data associated with the Type
+     * @param type The Type to add.
+     * @param data The data associated with the Type.
      */
     public void setData(final Type type, final char[] data) {
-        authenticationData.put(type, data);
+        authenticationData.put(type, ObjectUtils.clone(data));
     }
 }

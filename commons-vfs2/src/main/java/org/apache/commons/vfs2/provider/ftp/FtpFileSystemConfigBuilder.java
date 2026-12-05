@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,6 +17,7 @@
 package org.apache.commons.vfs2.provider.ftp;
 
 import java.net.Proxy;
+import java.nio.charset.Charset;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,7 +65,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
     /**
      * Gets the singleton instance.
      *
-     * @return the singleton instance.
+     * @return The singleton instance.
      */
     public static FtpFileSystemConfigBuilder getInstance() {
         return BUILDER;
@@ -100,7 +101,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the active port range.
      *
      * @param options The FileSystemOptions.
-     * @return the Range of active ports
+     * @return The Range of active ports
      * @since 2.10.0
      */
     public Range<Integer> getActivePortRange(final FileSystemOptions options) {
@@ -153,9 +154,22 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * @param options The FileSystemOptions.
      * @return The control encoding.
      * @since 2.0
+     * @deprecated Use {@link #getControlEncodingCharset(FileSystemOptions)}.
      */
+    @Deprecated
     public String getControlEncoding(final FileSystemOptions options) {
         return getString(options, ENCODING);
+    }
+
+    /**
+     * Gets the control encoding.
+     *
+     * @param options The FileSystemOptions.
+     * @return The control encoding.
+     * @since 2.11.0
+     */
+    public Charset getControlEncodingCharset(final FileSystemOptions options) {
+        return getCharset(options, ENCODING);
     }
 
     /**
@@ -221,7 +235,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      *
      * @param options The FileSystemOptions.
      * @see #setEntryParser
-     * @return the key to the EntryParser.
+     * @return The key to the EntryParser.
      */
     public String getEntryParser(final FileSystemOptions options) {
         return getString(options, FACTORY_KEY);
@@ -275,7 +289,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Gets the Proxy.
      *
      * @param options The FileSystemOptions.
-     * @return the Proxy
+     * @return The Proxy
      * @since 2.1
      */
     public Proxy getProxy(final FileSystemOptions options) {
@@ -387,7 +401,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * Sets the active port range.
      *
      * @param options   The FileSystemOptions.
-     * @param portRange the Range of active ports
+     * @param portRange The Range of active ports
      * @since 2.10.0
      */
     public void setActivePortRange(final FileSystemOptions options, final Range<Integer> portRange) {
@@ -412,7 +426,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </p>
      *
      * @param options The FileSystemOptions.
-     * @param duration the timeout duration in milliseconds
+     * @param duration The timeout duration in milliseconds
      * @since 2.8.0
      */
     public void setConnectTimeout(final FileSystemOptions options, final Duration duration) {
@@ -426,7 +440,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * </p>
      *
      * @param options The FileSystemOptions.
-     * @param duration the timeout duration.
+     * @param duration The timeout duration.
      * @since 2.1
      * @deprecated Use {@link #setConnectTimeout(FileSystemOptions, Duration)}.
      */
@@ -439,9 +453,22 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * See {@link org.apache.commons.net.ftp.FTP#setControlEncoding} for details and examples.
      *
      * @param options The FileSystemOptions.
-     * @param encoding the encoding to use
-     * @since 2.0
+     * @param encoding The encoding to use
+     * @since 2.11.0
      */
+    public void setControlEncoding(final FileSystemOptions options, final Charset encoding) {
+        setParam(options, ENCODING, encoding);
+    }
+
+    /**
+     * See {@link org.apache.commons.net.ftp.FTP#setControlEncoding} for details and examples.
+     *
+     * @param options The FileSystemOptions.
+     * @param encoding The encoding to use
+     * @since 2.0
+     * @deprecated Use {@link #setControlEncoding(FileSystemOptions, Charset)}.
+     */
+    @Deprecated
     public void setControlEncoding(final FileSystemOptions options, final String encoding) {
         setParam(options, ENCODING, encoding);
     }
@@ -573,8 +600,8 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * You might need to make sure that {@link #setPassiveMode(FileSystemOptions, boolean) passive mode} is activated.
      * </p>
      *
-     * @param options the FileSystem options.
-     * @param proxy the Proxy
+     * @param options The FileSystem options.
+     * @param proxy The Proxy
      * @since 2.1
      */
     public void setProxy(final FileSystemOptions options, final Proxy proxy) {
@@ -626,7 +653,7 @@ public class FtpFileSystemConfigBuilder extends FileSystemConfigBuilder {
      * See {@link org.apache.commons.net.ftp.FTPClientConfig} for details and examples.
      *
      * @param options The FileSystemOptions.
-     * @param shortMonthNames an array of short month name Strings.
+     * @param shortMonthNames An array of short month name Strings.
      */
     public void setShortMonthNames(final FileSystemOptions options, final String[] shortMonthNames) {
         String[] clone = null;

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -186,6 +186,7 @@ public class SftpFileSystem extends AbstractFileSystem {
                     Thread.sleep(SLEEP_MILLIS);
                 } catch (final InterruptedException e) {
                     // Someone asked us to stop.
+                    Thread.currentThread().interrupt();
                     break;
                 }
             }
@@ -250,7 +251,7 @@ public class SftpFileSystem extends AbstractFileSystem {
     /**
      * Gets the (numeric) group IDs.
      *
-     * @return the (numeric) group IDs.
+     * @return The (numeric) group IDs.
      * @throws JSchException If a problem occurs while retrieving the group IDs.
      * @throws IOException   if an I/O error is detected.
      * @since 2.1
@@ -344,7 +345,7 @@ public class SftpFileSystem extends AbstractFileSystem {
      * Parses the output of the 'id -G' command
      *
      * @param output The output from the command
-     * @return the (numeric) group IDs.
+     * @return The (numeric) group IDs.
      */
     int[] parseGroupIdOutput(final StringBuilder output) {
         // Retrieve the different groups
@@ -356,7 +357,7 @@ public class SftpFileSystem extends AbstractFileSystem {
     /**
      * Returns a channel to the pool.
      *
-     * @param channelSftp the SFTP channel.
+     * @param channelSftp The SFTP channel.
      */
     protected void putChannel(final ChannelSftp channelSftp) {
         if (idleChannel == null) {

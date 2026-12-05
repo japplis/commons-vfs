@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -377,7 +377,7 @@ public class Webdav4FileObject extends Http4FileObject<Webdav4FileSystem> {
      * This implementation always returns true.
      *
      * @return true if the file is writable.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     protected boolean doIsWriteable() throws Exception {
@@ -608,7 +608,7 @@ public class Webdav4FileObject extends Http4FileObject<Webdav4FileSystem> {
     /**
      * Returns the resource name from the path.
      *
-     * @param path the path to the file.
+     * @param path The path to the file.
      * @return The resource name
      */
     private String resourceName(String path) {

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,7 +16,12 @@
  */
 package org.apache.commons.vfs2;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -25,13 +30,12 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * File system test that check that a file system can be modified.
  */
-public class ProviderWriteTests extends AbstractProviderTestCase {
+public class ProviderWriteTests extends AbstractProviderTest {
 
     /**
      * A test listener.
@@ -56,16 +60,16 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
         }
 
         public void assertFinished() {
-            assertEquals("Missing event", 0, events.size());
+            assertEquals(0, events.size(), "Missing event");
         }
 
         @Override
         public void fileChanged(final FileChangeEvent event) throws Exception {
-            assertFalse("Unexpected changed event", events.isEmpty());
-            assertSame("Expecting a changed event", CHANGED, events.remove(0));
-            assertEquals(Objects.toString(file), file, event.getFileObject());
+            assertFalse(events.isEmpty(), "Unexpected changed event");
+            assertSame(CHANGED, events.remove(0), "Expecting a changed event");
+            assertEquals(file, event.getFileObject(), Objects.toString(file));
             try {
-                assertFalse(Objects.toString(file), file.exists());
+                assertFalse(file.exists(), Objects.toString(file));
             } catch (final FileSystemException e) {
                 fail();
             }
@@ -76,11 +80,11 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
          */
         @Override
         public void fileCreated(final FileChangeEvent event) {
-            assertFalse("Unexpected create event", events.isEmpty());
-            assertSame("Expecting a create event", CREATE, events.remove(0));
-            assertEquals(Objects.toString(file), file, event.getFileObject());
+            assertFalse(events.isEmpty(), "Unexpected create event");
+            assertSame(CREATE, events.remove(0), "Expecting a create event");
+            assertEquals(file, event.getFileObject(), Objects.toString(file));
             try {
-                assertTrue(Objects.toString(file), file.exists());
+                assertTrue(file.exists(), Objects.toString(file));
             } catch (final FileSystemException e) {
                 fail();
             }
@@ -91,11 +95,11 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
          */
         @Override
         public void fileDeleted(final FileChangeEvent event) {
-            assertFalse("Unexpected delete event", events.isEmpty());
-            assertSame("Expecting a delete event", DELETE, events.remove(0));
-            assertEquals(Objects.toString(file), file, event.getFileObject());
+            assertFalse(events.isEmpty(), "Unexpected delete event");
+            assertSame(DELETE, events.remove(0), "Expecting a delete event");
+            assertEquals(file, event.getFileObject(), Objects.toString(file));
             try {
-                assertFalse(Objects.toString(file), file.exists());
+                assertFalse(file.exists(), Objects.toString(file));
             } catch (final FileSystemException e) {
                 fail();
             }
@@ -494,7 +498,7 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
     @Test
     public void testFolderIsHidden() throws Exception {
         final FileObject folder = getReadFolderDir1();
-        Assertions.assertFalse(folder.isHidden());
+        assertFalse(folder.isHidden());
     }
 
     /**
@@ -503,7 +507,7 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
     @Test
     public void testFolderIsReadable() throws Exception {
         final FileObject folder = getReadFolderDir1();
-        Assertions.assertTrue(folder.isReadable());
+        assertTrue(folder.isReadable());
     }
 
     /**
@@ -512,7 +516,7 @@ public class ProviderWriteTests extends AbstractProviderTestCase {
     @Test
     public void testFolderIsWritable() throws Exception {
         final FileObject folder = getWriteFolder().resolveFile("dir1");
-        Assertions.assertTrue(folder.isWriteable());
+        assertTrue(folder.isWriteable());
     }
 
     /**

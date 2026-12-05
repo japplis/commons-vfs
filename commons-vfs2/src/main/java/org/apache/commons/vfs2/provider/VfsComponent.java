@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,10 +25,10 @@ import org.apache.commons.vfs2.FileSystemException;
  * This interface is used to manage the lifecycle of all VFS components. This includes all implementations of the
  * following interfaces:
  * <ul>
- * <li>{@link FileProvider}
- * <li>{@link org.apache.commons.vfs2.FileSystem}
- * <li>{@link FileReplicator}
- * <li>{@link TemporaryFileStore}
+ * <li>{@link FileProvider}</li>
+ * <li>{@link org.apache.commons.vfs2.FileSystem}</li>
+ * <li>{@link FileReplicator}</li>
+ * <li>{@link TemporaryFileStore}</li>
  * </ul>
  */
 public interface VfsComponent extends Closeable {

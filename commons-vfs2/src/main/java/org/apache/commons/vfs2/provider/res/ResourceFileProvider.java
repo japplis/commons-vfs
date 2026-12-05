@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -57,7 +57,7 @@ public class ResourceFileProvider extends AbstractFileProvider {
      * @param baseFile The base file.
      * @param uri The URI of the file to locate.
      * @param fileSystemOptions The FileSystem options.
-     * @return the FileObject.
+     * @return The FileObject.
      * @throws FileSystemException if an error occurs.
      */
     @Override

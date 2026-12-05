@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -29,8 +29,8 @@ public class VirtualFileName extends AbstractFileName {
      * Constructs a new instance.
      *
      * @param scheme The scheme.
-     * @param absolutePath the absolute path, maybe empty or null.
-     * @param type the file type.
+     * @param absolutePath The absolute path, maybe empty or null.
+     * @param type The file type.
      */
     public VirtualFileName(final String scheme, final String absolutePath, final FileType type) {
         super(scheme, absolutePath, type);

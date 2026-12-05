@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -73,7 +73,7 @@ public class SymbolicLinkFileFilter implements FileFilter, Serializable {
     /**
      * Checks to see if the file is a symbolic link. Non-existing files won't be accepted.
      *
-     * @param fileSelectInfo the file to check
+     * @param fileSelectInfo The file to check
      * @return {@code true} if the file is <em>symbolic link</em>, otherwise {@code false}.
      * @throws FileSystemException Thrown for file system errors.
      */

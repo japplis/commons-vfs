@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -45,10 +45,8 @@ final class FtpsClientWrapper extends FTPClientWrapper {
     protected FTPClient createClient(final GenericFileName rootName, final UserAuthenticationData authData)
             throws FileSystemException {
         return FtpsClientFactory.createConnection(rootName.getHostName(), rootName.getPort(),
-                UserAuthenticatorUtils.getData(authData, UserAuthenticationData.USERNAME,
-                        UserAuthenticatorUtils.toChar(rootName.getUserName())),
-                UserAuthenticatorUtils.getData(authData, UserAuthenticationData.PASSWORD,
-                        UserAuthenticatorUtils.toChar(rootName.getPassword())),
+                UserAuthenticatorUtils.getUserNameChars(rootName, authData),
+                UserAuthenticatorUtils.getPasswordChars(rootName, authData),
                 rootName.getPath(), getFileSystemOptions());
     }
 }

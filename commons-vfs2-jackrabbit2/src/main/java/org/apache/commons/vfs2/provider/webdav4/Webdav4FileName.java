@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -76,7 +76,7 @@ public class Webdav4FileName extends GenericURLFileName {
      * Reappend the trailing slash ( / ) if this FileName is a directory and not ROOT
      * because many WEBDav-Servers require the trailing slash if the request access a directory
      *
-     * @param charset the charset used for the path encoding
+     * @param charset The charset used for the path encoding
      * @return The encoded path.
      * @throws FileSystemException If some other error occurs.
      */

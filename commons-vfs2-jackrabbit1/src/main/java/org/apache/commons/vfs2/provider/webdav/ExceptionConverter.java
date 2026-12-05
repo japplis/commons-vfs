@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -62,14 +62,17 @@ public final class ExceptionConverter {
                         msg = DomUtil.getChildText(exc, "message", null);
                     }
                     if (DomUtil.hasChildElement(exc, "class", null)) {
-                        final Class<?> cl = Class.forName(DomUtil.getChildText(exc, "class", null));
-                        final Constructor<?> excConstr = cl.getConstructor(String.class);
-                        final Object o = excConstr.newInstance(msg);
-                        if (o instanceof FileSystemException) {
-                            return (FileSystemException) o;
-                        }
-                        if (o instanceof Exception) {
-                            return new FileSystemException(msg, (Exception) o);
+                        final Class<?> cl = Class.forName(DomUtil.getChildText(exc, "class", null), false,
+                                ExceptionConverter.class.getClassLoader());
+                        if (Exception.class.isAssignableFrom(cl)) {
+                            final Constructor<?> excConstr = cl.getConstructor(String.class);
+                            final Object o = excConstr.newInstance(msg);
+                            if (o instanceof FileSystemException) {
+                                return (FileSystemException) o;
+                            }
+                            if (o instanceof Exception) {
+                                return new FileSystemException(msg, (Exception) o);
+                            }
                         }
                     }
                 }

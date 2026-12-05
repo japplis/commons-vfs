@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -26,7 +26,7 @@ import org.apache.commons.vfs2.ProviderRandomReadWriteTests;
 import org.apache.commons.vfs2.ProviderReadTests;
 import org.apache.commons.vfs2.ProviderRenameTests;
 import org.apache.commons.vfs2.ProviderTestConfig;
-import org.apache.commons.vfs2.ProviderTestSuite;
+import org.apache.commons.vfs2.ProviderTestSuiteJunit5;
 import org.apache.commons.vfs2.ProviderWriteAppendTests;
 import org.apache.commons.vfs2.ProviderWriteTests;
 import org.apache.commons.vfs2.UriTests;
@@ -36,13 +36,13 @@ import org.apache.commons.vfs2.UrlTests;
 /**
  * The suite of tests for a file system.
  */
-public class WebdavProviderTestSuite extends ProviderTestSuite {
+public class WebdavProviderTestSuite extends ProviderTestSuiteJunit5 {
 
     /**
      * Adds the tests for a file system to this suite.
      */
     public WebdavProviderTestSuite(final ProviderTestConfig providerConfig) throws Exception {
-        this(providerConfig, "", false, false);
+        this(providerConfig, "", false);
     }
 
     /**
@@ -50,12 +50,12 @@ public class WebdavProviderTestSuite extends ProviderTestSuite {
      */
     public WebdavProviderTestSuite(final ProviderTestConfig providerConfig, final boolean addEmptyDir)
             throws Exception {
-        this(providerConfig, "", false, addEmptyDir);
+        this(providerConfig, "", addEmptyDir);
     }
 
     protected WebdavProviderTestSuite(final ProviderTestConfig providerConfig, final String prefix,
-            final boolean nested, final boolean addEmptyDir) throws Exception {
-        super(providerConfig, prefix, nested, addEmptyDir);
+            final boolean addEmptyDir) throws Exception {
+        super(providerConfig, prefix, addEmptyDir);
     }
 
     /**

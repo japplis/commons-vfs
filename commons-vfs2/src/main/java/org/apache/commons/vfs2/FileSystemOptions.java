@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -48,6 +48,7 @@ public final class FileSystemOptions implements Cloneable, Comparable<FileSystem
      * Keys in the options Map.
      */
     private static final class FileSystemOptionKey implements Comparable<FileSystemOptionKey> {
+
         /** Constant used to create hash code */
         private static final int HASH = 29;
 
@@ -116,7 +117,7 @@ public final class FileSystemOptions implements Cloneable, Comparable<FileSystem
     /**
      * Constructs a new instance with the given options.
      *
-     * @param options the options.
+     * @param options The options.
      * @since 2.10.0
      */
     public FileSystemOptions(final Map<FileSystemOptionKey, Object> options) {

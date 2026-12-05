@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -51,7 +51,7 @@ public final class HttpClientFactory {
      * @param username The username.
      * @param password The password
      * @param fileSystemOptions The file system options.
-     * @return a new HttpClient connection.
+     * @return A new HttpClient connection.
      * @throws FileSystemException if an error occurs.
      * @since 2.0
      */
@@ -84,11 +84,8 @@ public final class HttpClientFactory {
 
                     if (authData != null) {
                         final UsernamePasswordCredentials proxyCreds = new UsernamePasswordCredentials(
-                            UserAuthenticatorUtils.toString(
-                                UserAuthenticatorUtils.getData(authData, UserAuthenticationData.USERNAME, null)),
-                            UserAuthenticatorUtils.toString(
-                                UserAuthenticatorUtils.getData(authData, UserAuthenticationData.PASSWORD, null)));
-
+                            UserAuthenticatorUtils.getUserName(null, authData),
+                            UserAuthenticatorUtils.getPassword(null, authData));
                         final AuthScope scope = new AuthScope(proxyHost, AuthScope.ANY_PORT);
                         client.getState().setProxyCredentials(scope, proxyCreds);
                     }
@@ -141,7 +138,7 @@ public final class HttpClientFactory {
      * @param username The user name.
      * @param password The user password.
      * @param fileSystemOptions The file system options.
-     * @return a new HttpClient connection.
+     * @return A new HttpClient connection.
      * @throws FileSystemException if an error occurs.
      */
     public static HttpClient createConnection(final String scheme, final String hostname, final int port, final String username, final String password,

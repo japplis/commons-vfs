@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -33,8 +33,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.function.Uncheck;
 import org.apache.commons.vfs2.Capability;
 import org.apache.commons.vfs2.FileContent;
@@ -139,8 +141,8 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Constructs a new instance for subclasses.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      */
     protected AbstractFileObject(final AbstractFileName fileName, final AFS fileSystem) {
         this.fileName = fileName;
@@ -178,9 +180,9 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     }
 
     /**
-     * Queries the object if a simple rename to the file name of {@code newfile} is possible.
+     * Tests if a simple rename to the file name of {@code newfile} is possible.
      *
-     * @param newfile the new file name
+     * @param newfile The new file name
      * @return true if rename is possible
      */
     @Override
@@ -193,7 +195,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param childName The name of the child.
      * @param newType The type of the child.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void childrenChanged(final FileName childName, final FileType newType) throws Exception {
         // TODO - this may be called when not attached
@@ -220,28 +222,21 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      */
     @Override
     public void close() throws FileSystemException {
-        FileSystemException exc = null;
-
+        final AtomicReference<Exception> ref = new AtomicReference<>();
         synchronized (fileSystem) {
             // Close the content
-            if (content != null) {
-                try {
-                    content.close();
-                    content = null;
-                } catch (final FileSystemException e) {
-                    exc = e;
-                }
+            IOUtils.closeQuietly(content, ref::set);
+            if (ref.get() != null) {
+                content = null;
             }
-
             // Detach from the file
             try {
                 detach();
             } catch (final Exception e) {
-                exc = new FileSystemException("vfs.provider/close.error", fileName, e);
+                ref.set(e);
             }
-
-            if (exc != null) {
-                throw exc;
+            if (ref.get() != null) {
+                throw new FileSystemException("vfs.provider/close.error", fileName, ref.get());
             }
         }
     }
@@ -249,8 +244,8 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Compares two FileObjects (ignores case).
      *
-     * @param file the object to compare.
-     * @return a negative integer, zero, or a positive integer when this object is less than, equal to, or greater than
+     * @param file The object to compare.
+     * @return A negative integer, zero, or a positive integer when this object is less than, equal to, or greater than
      *         the given object.
      */
     @Override
@@ -397,7 +392,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Deletes this file, and all children matching the {@code selector}.
      *
      * @param selector The FileSelector.
-     * @return the number of deleted files.
+     * @return The number of deleted files.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -434,7 +429,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Deletes this file and all children. Shorthand for {@code delete(Selectors.SELECT_ALL)}
      *
-     * @return the number of deleted files.
+     * @return The number of deleted files.
      * @throws FileSystemException if an error occurs.
      * @see #delete(FileSelector)
      * @see Selectors#SELECT_ALL
@@ -478,7 +473,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Detaches this file, invalidating all cached info. This will force a call to {@link #doAttach} next time this file
      * is used.
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     private void detach() throws Exception {
         synchronized (fileSystem) {
@@ -487,15 +482,16 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
                     doDetach();
                 } finally {
                     attached = false;
-                    setFileType(null);
-                    parent = null;
-
-                    // fs.fileDetached(this);
-
-                    removeChildrenCache();
-                    // children = null;
                 }
             }
+            // Always clear cached state, even if not attached.
+            // Cached fields like FtpFileObject.childMap can be populated without
+            // going through attach() (e.g. via getChildFile() -> doGetChildren()).
+            // Without this, refresh() silently skips clearing stale data when
+            // attached is false, causing exists() to return incorrect results.
+            setFileType(null);
+            parent = null;
+            removeChildrenCache();
         }
     }
 
@@ -509,7 +505,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * This implementation does nothing.
      * </p>
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doAttach() throws Exception {
         // noop
@@ -534,7 +530,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </ul>
      * This implementation throws an exception.
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doCreateFolder() throws Exception {
         throw new FileSystemException("vfs.provider/create-folder-not-supported.error");
@@ -549,7 +545,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </ul>
      * This implementation throws an exception.
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doDelete() throws Exception {
         throw new FileSystemException("vfs.provider/delete-not-supported.error");
@@ -565,7 +561,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * This implementation does nothing.
      * </p>
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doDetach() throws Exception {
         // noop
@@ -579,7 +575,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return The attributes of the file.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected Map<String, Object> doGetAttributes() throws Exception {
         return Collections.emptyMap();
@@ -593,7 +589,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return The certificates used to sign the file.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected Certificate[] doGetCertificates() throws Exception {
         return null;
@@ -604,7 +600,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * {@link FileType#FILE}.
      *
      * @return The size of the file in bytes.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected abstract long doGetContentSize() throws Exception;
 
@@ -619,7 +615,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return An InputStream to read the file content.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected InputStream doGetInputStream() throws Exception {
         // Backward compatibility.
@@ -637,7 +633,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      * @param bufferSize Buffer size hint.
      * @return An InputStream to read the file content.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected InputStream doGetInputStream(final int bufferSize) throws Exception {
         throw new UnsupportedOperationException(DO_GET_INPUT_STREAM_INT);
@@ -650,7 +646,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return The last modification time.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected long doGetLastModifiedTime() throws Exception {
         throw new FileSystemException("vfs.provider/get-last-modified-not-supported.error");
@@ -659,9 +655,9 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Creates an output stream to write the file content to. Is only called if:
      * <ul>
-     * <li>{@link #doIsWriteable} returns true.
+     * <li>{@link #doIsWriteable} returns true.</li>
      * <li>{@link #doGetType} returns {@link FileType#FILE}, or {@link #doGetType} returns {@link FileType#IMAGINARY},
-     * and the file's parent exists and is a folder.
+     * and the file's parent exists and is a folder.</li>
      * </ul>
      * It is guaranteed that there are no open stream (input or output) for this file when this method is called.
      * <p>
@@ -673,7 +669,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param bAppend true if the file should be appended to, false if it should be overwritten.
      * @return An OutputStream to write to the file.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected OutputStream doGetOutputStream(final boolean bAppend) throws Exception {
         throw new FileSystemException("vfs.provider/write-not-supported.error");
@@ -687,7 +683,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param mode The mode to access the file.
      * @return The RandomAccessContext.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected RandomAccessContent doGetRandomAccessContent(final RandomAccessMode mode) throws Exception {
         throw new FileSystemException("vfs.provider/random-access-not-supported.error");
@@ -697,8 +693,8 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Determines the type of this file. Must not return null. The return value of this method is cached, so the
      * implementation can be expensive.
      *
-     * @return the type of the file.
-     * @throws Exception if an error occurs.
+     * @return The type of the file.
+     * @throws Exception Thrown if an error occurs.
      */
     protected abstract FileType doGetType() throws Exception;
 
@@ -710,7 +706,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return true if the file is executable, false otherwise.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected boolean doIsExecutable() throws Exception {
         return false;
@@ -724,7 +720,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return true if the file is hidden, false otherwise.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected boolean doIsHidden() throws Exception {
         return false;
@@ -738,7 +734,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return true if the file is readable, false otherwise.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected boolean doIsReadable() throws Exception {
         return true;
@@ -764,7 +760,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return true if the file is readable, false otherwise.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      * @since 2.4
      */
     protected boolean doIsSymbolicLink() throws Exception {
@@ -779,7 +775,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return true if the file is writable.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected boolean doIsWriteable() throws Exception {
         return true;
@@ -789,9 +785,9 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Lists the children of this file. Is only called if {@link #doGetType} returns {@link FileType#FOLDER}. The return
      * value of this method is cached, so the implementation can be expensive.
      *
-     * @return a possible empty String array if the file is a directory or null or an exception if the file is not a
+     * @return A possible empty String array if the file is a directory or null or an exception if the file is not a
      *         directory or can't be read.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected abstract String[] doListChildren() throws Exception;
 
@@ -809,7 +805,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @return The children of this FileObject.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected FileObject[] doListChildrenResolved() throws Exception {
         return null;
@@ -825,7 +821,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @param attrName The name of the attribute to remove.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      * @since 2.0
      */
     protected void doRemoveAttribute(final String attrName) throws Exception {
@@ -845,7 +841,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * </p>
      *
      * @param newFile A FileObject with the new file name.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doRename(final FileObject newFile) throws Exception {
         throw new FileSystemException("vfs.provider/rename-not-supported.error");
@@ -862,7 +858,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param attrName The attribute name.
      * @param value The value to be associated with the attribute name.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void doSetAttribute(final String attrName, final Object value) throws Exception {
         throw new FileSystemException("vfs.provider/set-attribute-not-supported.error");
@@ -945,7 +941,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Called when the output stream for this file is closed.
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void endOutput() throws Exception {
         if (getType() == FileType.IMAGINARY) {
@@ -1054,7 +1050,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Returns the children of the file.
      *
-     * @return an array of FileObjects, one per child.
+     * @return An array of FileObjects, one per child.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -1131,7 +1127,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Returns the file's content.
      *
-     * @return the FileContent for this FileObject.
+     * @return The FileContent for this FileObject.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -1288,7 +1284,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Returns the parent of the file.
      *
-     * @return the parent FileObject.
+     * @return The parent FileObject.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -1310,7 +1306,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
                 if (name == null) {
                     return null;
                 }
-                parent = fileSystem.resolveFile(name);
+                parent = fileSystem.resolveFileInternal(name);
             }
             return parent;
         }
@@ -1417,7 +1413,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * This will only happen if you monitor the file using {@link org.apache.commons.vfs2.FileMonitor}.
      * </p>
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void handleChanged() throws Exception {
         // Notify the file system
@@ -1428,7 +1424,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Called when this file is created. Updates cached info and notifies the parent and file system.
      *
      * @param newType The type of the file.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void handleCreate(final FileType newType) throws Exception {
         synchronized (fileSystem) {
@@ -1453,7 +1449,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Called when this file is deleted. Updates cached info and notifies subclasses, parent and file system.
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void handleDelete() throws Exception {
         synchronized (fileSystem) {
@@ -1491,7 +1487,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Sets the file type.
      *
-     * @param fileType the file type.
+     * @param fileType The file type.
      */
     protected void injectType(final FileType fileType) {
         setFileType(fileType);
@@ -1648,7 +1644,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Returns an iterator over a set of all FileObject in this file object.
      *
-     * @return an Iterator.
+     * @return An Iterator.
      */
     @Override
     public Iterator<FileObject> iterator() {
@@ -1746,7 +1742,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param childName The name of the child.
      * @param newType The type of the child.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     private void notifyParent(final FileName childName, final FileType newType) throws Exception {
         if (parent == null) {
@@ -1768,7 +1764,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * This implementation does nothing.
      * </p>
      *
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void onChange() throws Exception {
         // noop
@@ -1783,7 +1779,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      *
      * @param child The name of the child that changed.
      * @param newType The type of the file.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     protected void onChildrenChanged(final FileName child, final FileType newType) throws Exception {
         // noop
@@ -1809,7 +1805,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     }
 
     private FileObject resolveFile(final FileName child) throws FileSystemException {
-        return fileSystem.resolveFile(child);
+        return resolveFileInternal(child);
     }
 
     /**
@@ -1830,7 +1826,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
      * Returns a child by name.
      *
      * @param name The name of the child to locate.
-     * @param scope the NameScope.
+     * @param scope The NameScope.
      * @return The FileObject for the file or null if the child does not exist.
      * @throws FileSystemException if an error occurs.
      */
@@ -1838,6 +1834,25 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     public FileObject resolveFile(final String name, final NameScope scope) throws FileSystemException {
         // return fs.resolveFile(this.name.resolveName(name, scope));
         return fileSystem.resolveFile(fileSystem.getFileSystemManager().resolveName(fileName, name, scope));
+    }
+
+    /**
+     * Resolves a file by name for internal navigation, skipping the
+     * {@link org.apache.commons.vfs2.CacheStrategy#ON_RESOLVE} refresh. Cache policy should only
+     * apply to external API calls, not internal VFS plumbing like
+     * {@link #getParent()}, {@link #getChildren()}, or symlink resolution.
+     * <p>
+     * Subclasses should use this instead of {@code getFileSystem().resolveFile()}
+     * when navigating to related files (parent, children, link targets).
+     * </p>
+     *
+     * @param name The FileName to resolve.
+     * @return The resolved FileObject.
+     * @throws FileSystemException if an error occurs.
+     * @since 2.11.0
+     */
+    protected FileObject resolveFileInternal(final FileName name) throws FileSystemException {
+        return fileSystem.resolveFileInternal(name);
     }
 
     private FileObject[] resolveFiles(final FileName[] children) throws FileSystemException {
@@ -1890,7 +1905,7 @@ public abstract class AbstractFileObject<AFS extends AbstractFileSystem> impleme
     /**
      * Returns the URI as a String.
      *
-     * @return Returns the URI as a String.
+     * @return The URI as a String.
      */
     @Override
     public String toString() {

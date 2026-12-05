@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -102,8 +102,8 @@ public class SftpFileObject extends AbstractFileObject<SftpFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      * @throws FileSystemException if a file system error occurs.
      */
     protected SftpFileObject(final AbstractFileName fileName, final SftpFileSystem fileSystem) throws FileSystemException {
@@ -346,10 +346,15 @@ public class SftpFileObject extends AbstractFileObject<SftpFileSystem> {
                 continue;
             }
 
-            final FileObject fo = getFileSystem().resolveFile(getFileSystem().getFileSystemManager()
+            final FileObject fo = resolveFileInternal(getFileSystem().getFileSystemManager()
                     .resolveName(getName(), UriParser.encode(name), NameScope.CHILD));
 
-            ((SftpFileObject) FileObjectUtils.getAbstractFileObject(fo)).setStat(stat.getAttrs());
+            final SftpFileObject sftpChild = (SftpFileObject) FileObjectUtils.getAbstractFileObject(fo);
+            sftpChild.setStat(stat.getAttrs());
+            // Clear cached type so it re-evaluates from the fresh attrs.
+            // Without this, a cached type from a prior listing is returned
+            // without consulting the updated attrs.
+            sftpChild.injectType(null);
 
             children.add(fo);
         }
@@ -497,6 +502,19 @@ public class SftpFileObject extends AbstractFileObject<SftpFileSystem> {
     }
 
     /**
+     * {@inheritDoc}
+     * <p>
+     * Clears the cached {@code attrs} regardless of the {@code attached} state. The {@code attrs} field can be populated without going through {@code attach()}
+     * (e.g. via {@code setStat()} in {@code doListChildrenResolved()}), so {@code doDetach()} alone may not clear it if the file was never attached.
+     * </p>
+     */
+    @Override
+    public synchronized void refresh() throws FileSystemException {
+        super.refresh();
+        attrs = null;
+    }
+
+    /**
      * Sets attrs from listChildrenResolved
      */
     private synchronized void setStat(final SftpATTRS attrs) {
@@ -506,7 +524,7 @@ public class SftpFileObject extends AbstractFileObject<SftpFileSystem> {
     /**
      * Fetches file attributes from server.
      *
-     * @throws IOException if an error occurs.
+     * @throws IOException Thrown if an error occurs.
      */
     private synchronized void statSelf() throws IOException {
         ChannelSftp channelSftp = null;

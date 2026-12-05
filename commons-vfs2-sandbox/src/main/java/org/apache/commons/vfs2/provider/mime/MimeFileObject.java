@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -77,7 +77,7 @@ public class MimeFileObject extends AbstractFileObject<MimeFileSystem> implement
     /**
      * Returns all headers of this part.
      * <p>
-     * The map key is a java.lang.String and the value is a:
+     * The map key is a {@link String} and the value is a:
      * <ul>
      * <li>{@link String}s for single entries or a</li>
      * <li>{@code java.utils.List<java.lang.Strings>} for entries with multiple values</li>

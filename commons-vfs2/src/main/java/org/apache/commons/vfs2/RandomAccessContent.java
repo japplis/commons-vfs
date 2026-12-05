@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -36,7 +36,7 @@ public interface RandomAccessContent extends DataOutput, DataInput, Closeable {
      * If this file has an associated channel then the channel is closed as well.
      * </p>
      *
-     * @throws IOException if an I/O error occurs.
+     * @throws IOException Thrown if an I/O error occurs.
      */
     @Override
     void close() throws IOException;
@@ -44,8 +44,8 @@ public interface RandomAccessContent extends DataOutput, DataInput, Closeable {
     /**
      * Returns the current offset in this file.
      *
-     * @return the offset from the beginning of the file, in bytes, at which the next read or write occurs.
-     * @throws IOException if an I/O error occurs.
+     * @return The offset from the beginning of the file, in bytes, at which the next read or write occurs.
+     * @throws IOException Thrown if an I/O error occurs.
      */
     long getFilePointer() throws IOException;
 
@@ -55,16 +55,16 @@ public interface RandomAccessContent extends DataOutput, DataInput, Closeable {
      * <strong>Notice: If you use {@link #seek(long)} you have to re-get the InputStream</strong>
      * </p>
      *
-     * @return the InputStream.
-     * @throws IOException if an I/O error occurs.
+     * @return The InputStream.
+     * @throws IOException Thrown if an I/O error occurs.
      */
     InputStream getInputStream() throws IOException;
 
     /**
      * Returns the length of this file.
      *
-     * @return the length of this file, measured in bytes.
-     * @throws IOException if an I/O error occurs.
+     * @return The length of this file, measured in bytes.
+     * @throws IOException Thrown if an I/O error occurs.
      */
     long length() throws IOException;
 
@@ -80,9 +80,9 @@ public interface RandomAccessContent extends DataOutput, DataInput, Closeable {
      * {@link #seek(long)}</b>
      * </p>
      *
-     * @param pos the offset position, measured in bytes from the beginning of the file, at which to set the file
+     * @param pos The offset position, measured in bytes from the beginning of the file, at which to set the file
      *            pointer.
-     * @throws IOException if {@code pos} is less than {@code 0} or if an I/O error occurs.
+     * @throws IOException Thrown if {@code pos} is less than {@code 0} or if an I/O error occurs.
      */
     void seek(long pos) throws IOException;
 

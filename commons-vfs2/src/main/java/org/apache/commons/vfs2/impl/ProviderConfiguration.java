@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -40,7 +40,7 @@ public class ProviderConfiguration {
     /**
      * Gets the class name.
      *
-     * @return the class name.
+     * @return The class name.
      */
     public String getClassName() {
         return className;
@@ -49,7 +49,7 @@ public class ProviderConfiguration {
     /**
      * Gets the dependency.
      *
-     * @return the dependency.
+     * @return The dependency.
      */
     public List<String> getDependencies() {
         return dependencies;
@@ -58,7 +58,7 @@ public class ProviderConfiguration {
     /**
      * Gets the schema.
      *
-     * @return the scheme.
+     * @return The scheme.
      */
     public List<String> getSchemes() {
         return schemes;
@@ -76,7 +76,7 @@ public class ProviderConfiguration {
     /**
      * sets the class name.
      *
-     * @param className the class name.
+     * @param className The class name.
      */
     public void setClassName(final String className) {
         this.className = className;
@@ -85,7 +85,7 @@ public class ProviderConfiguration {
     /**
      * Sets the dependency.
      *
-     * @param dependency the dependency.
+     * @param dependency The dependency.
      */
     public void setDependency(final String dependency) {
         dependencies.add(dependency);
@@ -94,7 +94,7 @@ public class ProviderConfiguration {
     /**
      * Sets the scheme.
      *
-     * @param scheme the scheme.
+     * @param scheme The scheme.
      */
     public void setScheme(final String scheme) {
         schemes.add(scheme);

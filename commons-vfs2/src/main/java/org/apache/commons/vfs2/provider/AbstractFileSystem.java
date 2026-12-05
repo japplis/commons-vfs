@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -188,8 +188,8 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Decorates the given file object.
      *
-     * @param file the file object.
-     * @return the decorated file object.
+     * @param file The file object.
+     * @return The decorated file object.
      * @throws FileSystemException if a file system error occurs.
      */
     protected FileObject decorateFileObject(FileObject file) throws FileSystemException {
@@ -219,7 +219,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Creates a temporary local copy of a file and its descendants.
      *
-     * @param file the start of the tree.
+     * @param file The start of the tree.
      * @param selector selection what to do with children.
      * @return replicated root file.
      * @throws Exception any Exception is wrapped as FileSystemException.
@@ -301,7 +301,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
      * Gets the attribute with the specified name. The default implementation simply throws an exception.
      *
      * @param attrName The name of the attribute.
-     * @return the Object associated with the attribute or null if no object is.
+     * @return The Object associated with the attribute or null if no object is.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -331,7 +331,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Gets the FileSystemManager used to instantiate this file system.
      *
-     * @return the FileSystemManager.
+     * @return The FileSystemManager.
      */
     @Override
     public FileSystemManager getFileSystemManager() {
@@ -341,7 +341,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Gets the FileSystemOptions used to instantiate this file system.
      *
-     * @return the FileSystemOptions.
+     * @return The FileSystemOptions.
      */
     @Override
     public FileSystemOptions getFileSystemOptions() {
@@ -377,13 +377,13 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
      */
     @Override
     public FileObject getRoot() throws FileSystemException {
-        return resolveFile(rootName);
+        return resolveFileInternal(rootName);
     }
 
     /**
      * Gets the name of the root of this file system.
      *
-     * @return the root FileName.
+     * @return The root FileName.
      */
     @Override
     public FileName getRootName() {
@@ -404,7 +404,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Tests whether this file system has a particular capability.
      *
-     * @param capability the Capability to check for.
+     * @param capability The Capability to check for.
      * @return true if the FileSystem has the Capability, false otherwise.
      */
     @Override
@@ -450,7 +450,7 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     /**
      * Adds a file object to the cache.
      *
-     * @param file the file to add.
+     * @param file The file to add.
      */
     protected void putFileToCache(final FileObject file) {
         getFilesCache().putFile(file);
@@ -525,11 +525,21 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
      */
     @Override
     public FileObject resolveFile(final FileName name) throws FileSystemException {
-        return resolveFile(name, true);
+        return resolveFile(name, true, true);
     }
 
-    private synchronized FileObject resolveFile(final FileName name, final boolean useCache)
-            throws FileSystemException {
+    /**
+     * Resolves a file by name.
+     *
+     * @param name The FileName to resolve.
+     * @param useCache whether to use the file cache.
+     * @param applyRefreshPolicy whether to apply the {@link CacheStrategy#ON_RESOLVE} refresh.
+     *        Should be {@code true} for external API calls and {@code false} for internal navigation.
+     * @return The resolved FileObject.
+     * @throws FileSystemException if an error occurs.
+     */
+    private synchronized FileObject resolveFile(final FileName name, final boolean useCache,
+            final boolean applyRefreshPolicy) throws FileSystemException {
         if (!rootName.getRootURI().equals(name.getRootURI())) {
             throw new FileSystemException("vfs.provider/mismatched-fs-for-name.error", name, rootName,
                     name.getRootURI());
@@ -561,7 +571,8 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
         /*
           resync the file information if requested
          */
-        if (getFileSystemManager().getCacheStrategy().equals(CacheStrategy.ON_RESOLVE)) {
+        if (applyRefreshPolicy
+                && getFileSystemManager().getCacheStrategy().equals(CacheStrategy.ON_RESOLVE)) {
             file.refresh();
         }
         return file;
@@ -581,9 +592,27 @@ public abstract class AbstractFileSystem extends AbstractVfsComponent implements
     }
 
     /**
+     * Resolves a file by name for internal navigation (e.g. {@code getParent()},
+     * {@code resolveFiles()} in {@code getChildren()}). Skips the
+     * {@link CacheStrategy#ON_RESOLVE} refresh, since cache policy should only
+     * apply to external API calls, not internal VFS plumbing. Without this,
+     * {@code ON_RESOLVE} triggers a refresh cascade where each child's
+     * {@code getParent()} refreshes the parent, clearing its cached state and
+     * causing O(N) redundant operations.
+     *
+     * @param name The FileName to resolve.
+     * @return The resolved FileObject.
+     * @throws FileSystemException if an error occurs.
+     * @since 2.11.0
+     */
+    synchronized FileObject resolveFileInternal(final FileName name) throws FileSystemException {
+        return resolveFile(name, true, false);
+    }
+
+    /**
      * Sets the attribute with the specified name. The default implementation simply throws an exception.
      *
-     * @param attrName the attribute name.
+     * @param attrName The attribute name.
      * @param value The object to associate with the attribute.
      * @throws FileSystemException if an error occurs.
      */

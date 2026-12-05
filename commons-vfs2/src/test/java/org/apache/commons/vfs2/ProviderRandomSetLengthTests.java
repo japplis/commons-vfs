@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,16 +16,18 @@
  */
 package org.apache.commons.vfs2;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.io.IOException;
 
 import org.apache.commons.vfs2.util.RandomAccessMode;
-import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Random set length test cases for file providers.
  */
-public class ProviderRandomSetLengthTests extends AbstractProviderTestCase {
+public class ProviderRandomSetLengthTests extends AbstractProviderTest {
 
     private static final String TEST_DATA = "This is a test file.";
 
@@ -63,25 +65,25 @@ public class ProviderRandomSetLengthTests extends AbstractProviderTestCase {
 
             // Write long string
             ra.writeBytes(TEST_DATA);
-            Assertions.assertEquals( TEST_DATA.length(), ra.length(),fileString);
+            assertEquals( TEST_DATA.length(), ra.length(),fileString);
 
             // Shrink to length 1
             ra.setLength(1);
-            Assertions.assertEquals(1, ra.length(), fileString);
+            assertEquals(1, ra.length(), fileString);
             // now read 1
             ra.seek(0);
-            Assertions.assertEquals(TEST_DATA.charAt(0), ra.readByte(), fileString);
+            assertEquals(TEST_DATA.charAt(0), ra.readByte(), fileString);
 
             try {
                 ra.readByte();
-                Assertions.fail("Expected " + Exception.class.getName());
+                fail("Expected " + Exception.class.getName());
             } catch (final IOException e) {
                 // Expected
             }
 
             // Grow to length 2
             ra.setLength(2);
-            Assertions.assertEquals(2, ra.length(), fileString);
+            assertEquals(2, ra.length(), fileString);
             // We have an undefined extra byte
             ra.seek(1);
             ra.readByte();

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,6 +17,13 @@
 package org.apache.commons.vfs2.impl;
 
 import static org.apache.commons.vfs2.VfsTestUtils.getTestDirectoryFile;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.PrintWriter;
@@ -36,18 +43,18 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.output.StringBuilderWriter;
-import org.apache.commons.vfs2.AbstractProviderTestCase;
+import org.apache.commons.vfs2.AbstractProviderTest;
 import org.apache.commons.vfs2.Capability;
 import org.apache.commons.vfs2.FileObject;
 import org.apache.commons.vfs2.FileSystemException;
 import org.apache.commons.vfs2.FileSystemManager;
 import org.apache.commons.vfs2.FileType;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * VfsClassLoader test cases.
  */
-public class VfsClassLoaderTests extends AbstractProviderTestCase {
+public class VfsClassLoaderTests extends AbstractProviderTest {
 
     private class LoadClass implements Runnable {
         private final VFSClassLoader loader;
@@ -128,20 +135,20 @@ public class VfsClassLoaderTests extends AbstractProviderTestCase {
         }
 
         // build search path without using #getBaseFolder()
-        // because NestedJarTestCase redefines it
+        // because NestedJarTest redefines it
         final File baseDir = getTestDirectoryFile();
         final FileObject nestedJar = manager.resolveFile(baseDir, "nested.jar");
         final FileObject testJar = manager.resolveFile(baseDir, "test.jar");
 
-        // test setup needs to know about .jar extension - i.e. NestedJarTestCase
+        // test setup needs to know about .jar extension - i.e. NestedJarTest
         if (!manager.canCreateFileSystem(nestedJar)) {
             System.out.println("VfsClassLoaderTests no layered .jar provider, skipping.");
             return;
         }
 
         // verify test setup
-        assertSame("nested.jar is required for testing", nestedJar.getType(), FileType.FILE);
-        assertSame("test.jar is required for testing", testJar.getType(), FileType.FILE);
+        assertSame(FileType.FILE, nestedJar.getType(), "nested.jar is required for testing");
+        assertSame(FileType.FILE, testJar.getType(), "test.jar is required for testing");
 
         // System class loader (null) might be unpredictable in regards
         // to returning resources for META-INF/MANIFEST.MF (see VFS-500)
@@ -154,10 +161,10 @@ public class VfsClassLoaderTests extends AbstractProviderTestCase {
         final URL url1 = urls.nextElement();
         final URL url2 = urls.nextElement();
 
-        assertTrue("First resource must refer to nested.jar but was " + url1,
-                url1.toString().endsWith("nested.jar!/META-INF/MANIFEST.MF"));
-        assertTrue("Second resource must refer to test.jar but was " + url2,
-                url2.toString().endsWith("test.jar!/META-INF/MANIFEST.MF"));
+        assertTrue(url1.toString().endsWith("nested.jar!/META-INF/MANIFEST.MF"),
+                "First resource must refer to nested.jar but was " + url1);
+        assertTrue(url2.toString().endsWith("test.jar!/META-INF/MANIFEST.MF"),
+                "Second resource must refer to test.jar but was " + url2);
     }
 
     /**
@@ -180,7 +187,7 @@ public class VfsClassLoaderTests extends AbstractProviderTestCase {
 
         // setup test folder
         final FileObject dir = manager.resolveFile(baseDir, "read-tests/dir1/subdir4.jar");
-        assertSame("subdir4.jar/ is required for testing " + dir, dir.getType(), FileType.FOLDER);
+        assertSame(FileType.FOLDER, dir.getType(), "subdir4.jar/ is required for testing " + dir);
         assertFalse(manager.canCreateFileSystem(dir));
 
         // prepare classloader
@@ -191,8 +198,8 @@ public class VfsClassLoaderTests extends AbstractProviderTestCase {
         // verify resource loading
         final Enumeration<URL> urls = loader.getResources("file1.txt");
         final URL url1 = urls.nextElement();
-        assertFalse("Only one hit expected", urls.hasMoreElements());
-        assertTrue("not pointing to resource " + url1, url1.toString().endsWith("subdir4.jar/file1.txt"));
+        assertFalse(urls.hasMoreElements(), "Only one hit expected");
+        assertTrue(url1.toString().endsWith("subdir4.jar/file1.txt"), "not pointing to resource " + url1);
     }
 
     /**
@@ -281,15 +288,16 @@ public class VfsClassLoaderTests extends AbstractProviderTestCase {
         if (!exceptions.isEmpty()) {
             final StringBuilder exceptionMsg = new StringBuilder();
             final StringBuilderWriter writer = new StringBuilderWriter(exceptionMsg);
-            final PrintWriter pWriter = new PrintWriter(writer);
-            for (final Throwable t : exceptions) {
-                pWriter.write(t.getMessage());
-                pWriter.write('\n');
-                t.printStackTrace(pWriter);
-                pWriter.write('\n');
+            try (PrintWriter printWriter = new PrintWriter(writer)) {
+                for (final Throwable t : exceptions) {
+                    printWriter.write(t.getMessage());
+                    printWriter.write('\n');
+                    t.printStackTrace(printWriter);
+                    printWriter.write('\n');
+                }
+                printWriter.flush();
             }
-            pWriter.flush();
-            assertTrue(exceptions.size() + " threads failed: " + exceptionMsg, exceptions.isEmpty());
+            assertTrue(exceptions.isEmpty(), exceptions.size() + " threads failed: " + exceptionMsg);
         }
     }
 

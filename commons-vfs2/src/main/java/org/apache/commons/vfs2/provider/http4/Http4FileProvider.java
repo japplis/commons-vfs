@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -178,7 +178,7 @@ public class Http4FileProvider extends AbstractOriginatingFileProvider {
      * @param builder Configuration options builder for http4 provider
      * @param rootName The root path
      * @param fileSystemOptions The file system options
-     * @return an {@link HttpClient} object
+     * @return An {@link HttpClient} object
      * @throws FileSystemException if an error occurs.
      */
     protected HttpClient createHttpClient(final Http4FileSystemConfigBuilder builder, final GenericFileName rootName,
@@ -192,7 +192,7 @@ public class Http4FileProvider extends AbstractOriginatingFileProvider {
      * @param builder Configuration options builder for HTTP4 provider
      * @param rootName The root path
      * @param fileSystemOptions The FileSystem options
-     * @return an {@link HttpClientBuilder} object
+     * @return An {@link HttpClientBuilder} object
      * @throws FileSystemException if an error occurs
      */
     protected HttpClientBuilder createHttpClientBuilder(final Http4FileSystemConfigBuilder builder, final GenericFileName rootName,
@@ -230,46 +230,31 @@ public class Http4FileProvider extends AbstractOriginatingFileProvider {
      * @param rootName The root path
      * @param fileSystemOptions The FileSystem options
      * @param authData The {@code UserAuthenticationData} object
-     * @return an {@link HttpClientContext} object
+     * @return An {@link HttpClientContext} object
      */
     protected HttpClientContext createHttpClientContext(final Http4FileSystemConfigBuilder builder,
             final GenericFileName rootName, final FileSystemOptions fileSystemOptions,
             final UserAuthenticationData authData) {
-
         final HttpClientContext clientContext = HttpClientContext.create();
         final CredentialsProvider credsProvider = new BasicCredentialsProvider();
         clientContext.setCredentialsProvider(credsProvider);
-
-        final String username = UserAuthenticatorUtils.toString(UserAuthenticatorUtils.getData(authData,
-                UserAuthenticationData.USERNAME, UserAuthenticatorUtils.toChar(rootName.getUserName())));
-        final String password = UserAuthenticatorUtils.toString(UserAuthenticatorUtils.getData(authData,
-                UserAuthenticationData.PASSWORD, UserAuthenticatorUtils.toChar(rootName.getPassword())));
-
-        if (!StringUtils.isEmpty(username)) {
-            credsProvider.setCredentials(new AuthScope(rootName.getHostName(), rootName.getPort()),
-                    new UsernamePasswordCredentials(username, password));
+        final String userName = UserAuthenticatorUtils.getUserName(rootName, authData);
+        if (!StringUtils.isEmpty(userName)) {
+            final String password = UserAuthenticatorUtils.getPassword(rootName, authData);
+            credsProvider.setCredentials(new AuthScope(rootName.getHostName(), rootName.getPort()), new UsernamePasswordCredentials(userName, password));
         }
-
         final HttpHost proxyHost = getProxyHttpHost(builder, fileSystemOptions);
-
         if (proxyHost != null) {
             final UserAuthenticator proxyAuth = builder.getProxyAuthenticator(fileSystemOptions);
-
             if (proxyAuth != null) {
                 final UserAuthenticationData proxyAuthData = UserAuthenticatorUtils.authenticate(proxyAuth,
-                    new UserAuthenticationData.Type[] {UserAuthenticationData.USERNAME, UserAuthenticationData.PASSWORD});
-
+                        new UserAuthenticationData.Type[] {UserAuthenticationData.USERNAME, UserAuthenticationData.PASSWORD});
                 if (proxyAuthData != null) {
                     final UsernamePasswordCredentials proxyCreds = new UsernamePasswordCredentials(
-                            UserAuthenticatorUtils.toString(
-                                    UserAuthenticatorUtils.getData(proxyAuthData, UserAuthenticationData.USERNAME, null)),
-                            UserAuthenticatorUtils.toString(
-                                    UserAuthenticatorUtils.getData(proxyAuthData, UserAuthenticationData.PASSWORD, null)));
-
-                    credsProvider.setCredentials(new AuthScope(proxyHost.getHostName(), proxyHost.getPort()),
-                            proxyCreds);
+                            UserAuthenticatorUtils.getUserName(null, authData),
+                            UserAuthenticatorUtils.getPassword(null, authData));
+                    credsProvider.setCredentials(new AuthScope(proxyHost.getHostName(), proxyHost.getPort()), proxyCreds);
                 }
-
                 if (builder.isPreemptiveAuth(fileSystemOptions)) {
                     final AuthCache authCache = new BasicAuthCache();
                     final BasicScheme basicAuth = new BasicScheme();
@@ -278,7 +263,6 @@ public class Http4FileProvider extends AbstractOriginatingFileProvider {
                 }
             }
         }
-
         return clientContext;
     }
 
@@ -298,7 +282,7 @@ public class Http4FileProvider extends AbstractOriginatingFileProvider {
      *
      * @param builder Configuration options builder for HTTP4 provider
      * @param fileSystemOptions The FileSystem options
-     * @return a {@link SSLContext} for HttpClient
+     * @return A {@link SSLContext} for HttpClient
      * @throws FileSystemException if an error occurs
      */
     protected SSLContext createSSLContext(final Http4FileSystemConfigBuilder builder,

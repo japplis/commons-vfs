@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -50,11 +50,14 @@ final class MonitoredHttpResponseContentInputStream extends MonitorInputStream {
 
     @Override
     protected void onClose() throws IOException {
-        // Replace the response's entity with a dummy entity in order to prevent
-        // exhausting all data (VFS-805)
-        httpResponse.setEntity(NullEntity.INSTANCE);
-        // Note that this also calls close on the dummy entity
-        httpResponse.close();
+        try {
+            // Replace the response's entity with a dummy entity in order to prevent
+            // exhausting all data (VFS-805)
+            httpResponse.setEntity(NullEntity.INSTANCE);
+            // Note that this also calls close on the dummy entity
+        } finally {
+            httpResponse.close();
+        }
     }
 
 }

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -56,8 +56,8 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      * @param fileObject My file object.
      * @throws FileSystemException For subclasses to throw.
      */
@@ -74,7 +74,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      *
      * @param baseName The base FileName.
      * @param type The FileType.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     public void attachChild(final FileName baseName, final FileType type) throws Exception {
         final FileType oldType = doGetType();
@@ -92,10 +92,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
     @Override
     public void close() throws FileSystemException {
         super.close();
-
-        if (fileObject != null) {
-            fileObject.close();
-        }
+        FileObject.close(fileObject);
     }
 
     /**
@@ -143,7 +140,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
     /**
      * Gets file content info.
      *
-     * @return the file content info of the delegee.
+     * @return The file content info of the delegee.
      * @throws Exception Any thrown Exception is wrapped in FileSystemException.
      * @since 2.0
      */
@@ -285,7 +282,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
     /**
      * Renames the file.
      *
-     * @param newFile the new location/name.
+     * @param newFile The new location/name.
      * @throws Exception Any thrown Exception is wrapped in FileSystemException.
      * @since 2.0
      */
@@ -320,7 +317,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      * </p>
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileChanged(final FileChangeEvent event) throws Exception {
@@ -336,7 +333,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      * Called when a file is created.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileCreated(final FileChangeEvent event) throws Exception {
@@ -352,7 +349,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      * Called when a file is deleted.
      *
      * @param event The FileChangeEvent.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     public void fileDeleted(final FileChangeEvent event) throws Exception {
@@ -382,7 +379,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      * Checks whether the file's type has changed, and fires the appropriate events.
      *
      * @param oldType The old FileType.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     private void maybeTypeChanged(final FileType oldType) throws Exception {
         final FileType newType = doGetType();
@@ -411,7 +408,7 @@ public class DelegateFileObject<AFS extends AbstractFileSystem> extends Abstract
      * Attaches or detaches the target file.
      *
      * @param fileObject The FileObject.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     public void setFile(final FileObject fileObject) throws Exception {
         final FileType oldType = doGetType();

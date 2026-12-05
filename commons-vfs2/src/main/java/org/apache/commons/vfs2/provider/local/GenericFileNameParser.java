@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,7 +16,7 @@
  */
 package org.apache.commons.vfs2.provider.local;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.vfs2.FileName;
 import org.apache.commons.vfs2.FileSystemException;
 import org.apache.commons.vfs2.FileType;
@@ -31,7 +31,7 @@ public class GenericFileNameParser extends LocalFileNameParser {
     /**
      * Gets the singleton instance, never null.
      *
-     * @return the singleton instance.
+     * @return The singleton instance.
      */
     public static GenericFileNameParser getInstance() {
         return INSTANCE;
@@ -62,7 +62,7 @@ public class GenericFileNameParser extends LocalFileNameParser {
         // TODO - this class isn't generic at all. Need to fix this
         // Looking for "/"
         final String prefix = "/";
-        if (!StringUtils.startsWith(name, prefix)) {
+        if (!Strings.CS.startsWith(name, prefix)) {
             throw new FileSystemException("vfs.provider.local/not-absolute-file-name.error", uri);
         }
         // do not strip the separator, BUT also return it ...

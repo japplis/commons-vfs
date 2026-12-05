@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -28,12 +28,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.TimeZone;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.apache.commons.io.function.Uncheck;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.time.TimeZones;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.commons.net.ftp.FTPFile;
@@ -97,12 +97,12 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
             } finally {
                 getAbstractFileSystem().putClient(client);
             }
-
             if (!ok) {
                 throw new FileSystemException("vfs.provider.ftp/finish-get.error", getName());
             }
         }
     }
+
     /**
      * An OutputStream that monitors for end-of-file.
      */
@@ -125,7 +125,6 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
             } finally {
                 getAbstractFileSystem().putClient(client);
             }
-
             if (!ok) {
                 throw new FileSystemException("vfs.provider.ftp/finish-put.error", getName());
             }
@@ -133,9 +132,7 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
     }
 
     private static final long DEFAULT_TIMESTAMP = 0L;
-    private static final Map<String, FTPFile> EMPTY_FTP_FILE_MAP = Collections
-            .unmodifiableMap(new TreeMap<>());
-
+    private static final Map<String, FTPFile> EMPTY_FTP_FILE_MAP = Collections.unmodifiableMap(new TreeMap<>());
     private static final FTPFile UNKNOWN = new FTPFile();
 
     private static final Log log = LogFactory.getLog(FtpFileObject.class);
@@ -152,9 +149,9 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
-     * @param rootName the root name.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
+     * @param rootName The root name.
      * @throws FileSystemException if an file system error occurs.
      */
     protected FtpFileObject(final AbstractFileName fileName, final FtpFileSystem fileSystem, final FileName rootName)
@@ -193,7 +190,6 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
         } finally {
             getAbstractFileSystem().putClient(client);
         }
-
         if (!ok) {
             throw new FileSystemException("vfs.provider.ftp/create-folder.error", getName());
         }
@@ -217,7 +213,6 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
                 } finally {
                     getAbstractFileSystem().putClient(ftpClient);
                 }
-
                 if (!ok) {
                     throw new FileSystemException("vfs.provider.ftp/delete-file.error", getName());
                 }
@@ -246,26 +241,22 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
         if (childMap != null) {
             return;
         }
-
         final FtpClient client = getAbstractFileSystem().getClient();
         try {
             final String path = ftpFile != null && ftpFile.isSymbolicLink()
-                    ? getFileSystem().getFileSystemManager().resolveName(getParent().getName(), ftpFile.getLink())
-                            .getPath()
+                    ? getFileSystem().getFileSystemManager().resolveName(getParent().getName(), ftpFile.getLink()).getPath()
                     : relPath;
             final FTPFile[] tmpChildren = client.listFiles(path);
             if (ArrayUtils.isEmpty(tmpChildren)) {
                 childMap = EMPTY_FTP_FILE_MAP;
             } else {
                 childMap = new TreeMap<>();
-
                 // Remove '.' and '..' elements
                 for (int i = 0; i < tmpChildren.length; i++) {
                     final FTPFile child = tmpChildren[i];
                     if (child == null) {
                         if (log.isDebugEnabled()) {
-                            log.debug(Messages.getString("vfs.provider.ftp/invalid-directory-entry.debug",
-                                    Integer.valueOf(i), relPath));
+                            log.debug(Messages.getString("vfs.provider.ftp/invalid-directory-entry.debug", Integer.valueOf(i), relPath));
                         }
                         continue;
                     }
@@ -481,7 +472,7 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
     /**
      * Called by child file objects, to locate their FTP file info.
      *
-     * @param name the file name in its native form i.e. without URI stuff (%nn)
+     * @param name The file name in its native form i.e. without URI stuff (%nn)
      * @param flush recreate children cache
      */
     private FTPFile getChildFile(final String name, final boolean flush) throws IOException {
@@ -519,7 +510,6 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
         } catch (final Exception ex) {
             throw new FileNotFolderException(getName(), ex);
         }
-
         try {
             /*
              * Wrap our parent implementation, noting that we're refreshing so that we don't refresh() ourselves and
@@ -527,8 +517,29 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
              * has C children, P parents, there will be (C * P) listings made with (C * (P + 1)) refreshes, when there
              * should really only be 1 listing and C refreshes.
              */
+            final boolean freshList = childMap == null;
             inRefresh.set(true);
-            return super.getChildren();
+            final FileObject[] result = super.getChildren();
+            // [VFS-862] Fix ON_RESOLVE triggering refresh on internal navigation.
+            // If a fresh LIST was done, propagate the new metadata to cached
+            // child objects so they reflect the latest directory listing.
+            if (freshList && childMap != null) {
+                synchronized (getFileSystem()) {
+                    for (final FileObject child : result) {
+                        final FtpFileObject ftpChild = (FtpFileObject) FileObjectUtils
+                                .getAbstractFileObject(child);
+                        final FTPFile entry = childMap.get(
+                                UriParser.decode(child.getName().getBaseName()));
+                        if (entry != null) {
+                            ftpChild.ftpFile = entry;
+                            ftpChild.linkDestination = null;
+                            ftpChild.mdtmSet = false;
+                            ftpChild.injectType(null);
+                        }
+                    }
+                }
+            }
+            return result;
         } finally {
             inRefresh.set(false);
         }
@@ -556,7 +567,7 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
             final FileName parent = getName().getParent();
             final FileName relativeTo = parent == null ? getName() : parent;
             final FileName linkDestinationName = getFileSystem().getFileSystemManager().resolveName(relativeTo, path);
-            linkDestination = getFileSystem().resolveFile(linkDestinationName);
+            linkDestination = resolveFileInternal(linkDestinationName);
         }
         return linkDestination;
     }
@@ -577,7 +588,7 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
             final FtpClient client = abstractFileSystem.getClient();
             if (!mdtmSet && client.hasFeature("MDTM")) {
                 final Instant mdtmInstant = client.mdtmInstant(relPath);
-                final Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("GMT"));
+                final Calendar calendar = Calendar.getInstance(TimeZones.GMT);
                 final long epochMilli = mdtmInstant.toEpochMilli();
                 calendar.setTimeInMillis(epochMilli);
                 ftpFile.setTimestamp(calendar);
@@ -636,6 +647,7 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
                 super.refresh();
                 synchronized (getFileSystem()) {
                     ftpFile = null;
+                    childMap = null;
                 }
                 /*
                  * VFS-210 try { // this will tell the parent to recreate its children collection getInfo(true); } catch
@@ -657,11 +669,39 @@ public class FtpFileObject extends AbstractFileObject<FtpFileSystem> {
             if (parent != null) {
                 newFileInfo = parent.getChildFile(UriParser.decode(getName().getBaseName()), flush);
             } else {
-                // Assume the root is a directory and exists
-                newFileInfo = new FTPFile();
-                newFileInfo.setType(FTPFile.DIRECTORY_TYPE);
+                // Root-level resource: no parent to query via getChildFile().
+                // Verify the directory exists using CWD, which is a lightweight
+                // control-channel command (no data transfer). Previously this
+                // assumed the root always exists, causing exists() to return true
+                // for non-existent FTP folders.
+                newFileInfo = verifyRootDirectory();
             }
             ftpFile = newFileInfo == null ? UNKNOWN : newFileInfo;
+        }
+    }
+
+    /**
+     * Verifies a root-level FTP directory exists by attempting to CWD into it.
+     * Returns an FTPFile with DIRECTORY_TYPE if CWD succeeds, or {@code null} if it fails.
+     * <p>
+     * Uses CWD "." (the current directory) rather than CWD "/" to verify
+     * the logical root. With {@code userDirIsRoot=true}, the logical root
+     * is the user's login directory, not the server root "/".
+     * </p>
+     */
+    private FTPFile verifyRootDirectory() throws IOException {
+        final FtpClient client = getAbstractFileSystem().getClient();
+        try {
+            // relPath is always null for the root (constructor maps "." to null),
+            // so this always resolves to CWD ".". The relPath check is defensive.
+            if (client.changeDirectory(relPath != null ? relPath : ".")) {
+                final FTPFile result = new FTPFile();
+                result.setType(FTPFile.DIRECTORY_TYPE);
+                return result;
+            }
+            return null;
+        } finally {
+            getAbstractFileSystem().putClient(client);
         }
     }
 }

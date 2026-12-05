@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -95,7 +95,7 @@ public class DelegatingFileSystemOptionsBuilder {
      * Pass in your fileSystemManager instance.
      * </p>
      *
-     * @param manager the manager to use to get the fileSystemConfigBuilder associated to a scheme
+     * @param manager The manager to use to get the fileSystemConfigBuilder associated to a scheme
      */
     public DelegatingFileSystemOptionsBuilder(final FileSystemManager manager) {
         this.manager = manager;
@@ -134,7 +134,7 @@ public class DelegatingFileSystemOptionsBuilder {
             type = objectType;
         }
 
-        final Class<? extends Object> valueClass = ctx.values[0].getClass();
+        final Class<?> valueClass = ctx.values[0].getClass();
         if (type.isAssignableFrom(valueClass)) {
             // can set value directly
             invokeSetter(valueParameter, ctx, configSetter, ctx.values);
@@ -241,7 +241,7 @@ public class DelegatingFileSystemOptionsBuilder {
     /**
      * Gets the FileSystemManager.
      *
-     * @return the FileSystemManager.
+     * @return The FileSystemManager.
      */
     protected FileSystemManager getManager() {
         return manager;

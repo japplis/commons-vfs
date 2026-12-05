@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -61,14 +61,14 @@ public interface FileProvider {
      * These are the same as on the file system, but available before the first file system was instantiated.
      * </p>
      *
-     * @return a Collection of the file systems Capabilities.
+     * @return A Collection of the file systems Capabilities.
      */
     Collection<Capability> getCapabilities();
 
     /**
      * Gets the configbuilder usable to collect the needed fileSystemOptions.
      *
-     * @return a FileSystemConfigBuilder for the particular file system.
+     * @return A FileSystemConfigBuilder for the particular file system.
      */
     FileSystemConfigBuilder getConfigBuilder();
 

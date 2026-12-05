@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -31,8 +31,8 @@ public class ResourceFileName extends AbstractFileName {
      * Constructs a new instance.
      *
      * @param scheme The scheme.
-     * @param path the absolute path, maybe empty or null.
-     * @param type the file type.
+     * @param path The absolute path, maybe empty or null.
+     * @param type The file type.
      */
     protected ResourceFileName(final String scheme, final String path, final FileType type) {
         super(scheme, path, type);
@@ -68,7 +68,7 @@ public class ResourceFileName extends AbstractFileName {
     /**
      * Returns the decoded URI of the file.
      *
-     * @return the FileName as a URI.
+     * @return The FileName as a URI.
      */
     @Override
     public String toString() {

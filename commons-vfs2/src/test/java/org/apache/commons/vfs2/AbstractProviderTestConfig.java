@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,7 +25,7 @@ import org.apache.commons.vfs2.impl.DefaultFileSystemManager;
 /**
  * A partial {@link org.apache.commons.vfs2.ProviderTestConfig} implementation.
  */
-public abstract class AbstractProviderTestConfig extends AbstractProviderTestCase implements ProviderTestConfig {
+public abstract class AbstractProviderTestConfig extends AbstractProviderTest implements ProviderTestConfig {
 
     public static final String MIME_TYPE_APPLICATION_OCTET_STREAM = "application/octet-stream";
 
@@ -81,7 +81,6 @@ public abstract class AbstractProviderTestConfig extends AbstractProviderTestCas
         // default is do nothing.
     }
 
-    @Override
     public void tearDown() throws Exception {
         if (filesCache != null) {
             filesCache.close();

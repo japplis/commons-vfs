@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -227,8 +227,8 @@ public class WebdavFileObject extends HttpFileObject<WebdavFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      */
     protected WebdavFileObject(final AbstractFileName fileName, final WebdavFileSystem fileSystem) {
         super(fileName, fileSystem, WebdavFileSystemConfigBuilder.getInstance());
@@ -360,7 +360,7 @@ public class WebdavFileObject extends HttpFileObject<WebdavFileSystem> {
      * This implementation always returns true.
      *
      * @return true if the file is writable.
-     * @throws Exception if an error occurs.
+     * @throws Exception Thrown if an error occurs.
      */
     @Override
     protected boolean doIsWriteable() throws Exception {
@@ -589,7 +589,7 @@ public class WebdavFileObject extends HttpFileObject<WebdavFileSystem> {
     /**
      * Returns the resource name from the path.
      *
-     * @param path the path to the file.
+     * @param path The path to the file.
      * @return The resource name
      */
     private String resourceName(String path) {
@@ -603,9 +603,9 @@ public class WebdavFileObject extends HttpFileObject<WebdavFileSystem> {
     /**
      * Prepares a Method object.
      *
-     * @param method the HttpMethod.
+     * @param method The HttpMethod.
      * @throws FileSystemException if an error occurs encoding the uri.
-     * @throws URIException if the URI is in error.
+     * @throws URIException Thrown if the URI is in error.
      */
     @Override
     protected void setupMethod(final HttpMethod method) throws FileSystemException, URIException {

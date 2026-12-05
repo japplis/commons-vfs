@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.vfs2.FileContent;
 import org.apache.commons.vfs2.FileContentInfo;
@@ -89,6 +90,7 @@ public final class DefaultFileContent implements FileContent {
             }
         }
     }
+
     /**
      * An output stream for writing content.
      */
@@ -134,6 +136,7 @@ public final class DefaultFileContent implements FileContent {
             }
         }
     }
+
     /**
      * An input/output stream for reading/writing content on random positions
      */
@@ -216,7 +219,7 @@ public final class DefaultFileContent implements FileContent {
     /**
      * The default buffer size for {@link #write(OutputStream)}.
      */
-    private static final int WRITE_BUFFER_SIZE = 4096;
+    private static final int WRITE_BUFFER_SIZE = IOUtils.DEFAULT_BUFFER_SIZE;
     private final AbstractFileObject<?> fileObject;
 
     private Map<String, Object> attrs;
@@ -436,7 +439,7 @@ public final class DefaultFileContent implements FileContent {
     /**
      * Returns a read-only map of this file's attributes.
      *
-     * @return a Map of the file's attributes.
+     * @return A Map of the file's attributes.
      * @throws FileSystemException if an error occurs.
      */
     @Override
@@ -503,7 +506,7 @@ public final class DefaultFileContent implements FileContent {
     /**
      * Returns the file that this is the content of.
      *
-     * @return the FileObject.
+     * @return The FileObject.
      */
     @Override
     public FileObject getFile() {
@@ -810,8 +813,8 @@ public final class DefaultFileContent implements FileContent {
      * Writes this content to another FileContent.
      *
      * @param fileContent The target FileContent.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the content.
+     * @return The total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
      * @since 2.1
      */
     @Override
@@ -825,8 +828,8 @@ public final class DefaultFileContent implements FileContent {
      * Writes this content to another FileObject.
      *
      * @param file The target FileObject.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the content.
+     * @return The total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
      * @since 2.1
      */
     @Override
@@ -838,8 +841,8 @@ public final class DefaultFileContent implements FileContent {
      * Writes this content to an OutputStream.
      *
      * @param output The target OutputStream.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the content.
+     * @return The total number of bytes written
+     * @throws IOException Thrown if an error occurs writing the content.
      * @since 2.1
      */
     @Override
@@ -848,29 +851,18 @@ public final class DefaultFileContent implements FileContent {
     }
 
     /**
-     * Writes this content to an OutputStream.
+     * Copies this content to an OutputStream.
      *
      * @param output The target OutputStream.
      * @param bufferSize The buffer size to write data chunks.
-     * @return the total number of bytes written
-     * @throws IOException if an error occurs writing the file.
+     * @return The total number of bytes written.
+     * @throws IOException Thrown if an error occurs writing the file.
      * @since 2.1
      */
     @Override
     public long write(final OutputStream output, final int bufferSize) throws IOException {
-        final InputStream input = getInputStream();
-        long count = 0;
-        try {
-            // This read/write code from Apache Commons IO
-            final byte[] buffer = new byte[bufferSize];
-            int n;
-            while (-1 != (n = input.read(buffer))) {
-                output.write(buffer, 0, n);
-                count += n;
-            }
-        } finally {
-            input.close();
+        try (InputStream inputStream = getInputStream()) {
+            return IOUtils.copyLarge(inputStream, output, new byte[bufferSize]);
         }
-        return count;
     }
 }

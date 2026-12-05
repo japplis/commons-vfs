@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -34,6 +34,7 @@ import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
 import org.apache.commons.compress.compressors.CompressorStreamFactory;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream;
 import org.apache.commons.compress.utils.IOUtils;
+import org.apache.commons.lang3.ArrayFill;
 import org.apache.commons.vfs2.CacheStrategy;
 import org.apache.commons.vfs2.FileObject;
 import org.apache.commons.vfs2.cache.SoftRefFilesCache;
@@ -72,8 +73,7 @@ public class LargeTarTest {
             final PipedInputStream inTarFileStream = new PipedInputStream(outTarFileStream);
 
             final Thread source = new Thread(() -> {
-                final byte[] ba_1k = new byte[(int) _1K];
-                Arrays.fill(ba_1k, (byte) 'a');
+                final byte[] ba_1k = ArrayFill.fill(new byte[(int) _1K], (byte) 'a');
                 try {
                     final TarArchiveOutputStream outTarStream = (TarArchiveOutputStream) new ArchiveStreamFactory()
                             .createArchiveOutputStream(ArchiveStreamFactory.TAR, outTarFileStream);
@@ -143,8 +143,8 @@ public class LargeTarTest {
     /**
      * Search for the expected file in a given list, without using the full path.
      *
-     * @param expectedFile the expected file.
-     * @param files a list of files to search.
+     * @param expectedFile The expected file.
+     * @param files A list of files to search.
      * @return {@code true} if {@code expectedFile} is in {@code files}.
      */
     protected boolean fileExists(final String expectedFile, final List<FileObject> files) {

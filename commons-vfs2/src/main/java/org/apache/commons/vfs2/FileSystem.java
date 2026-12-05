@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -80,7 +80,7 @@ public interface FileSystem {
      * typically don't know the value of the underlying real file system.
      * </p>
      *
-     * @return the accuracy of the last modification time in milliseconds. A value of 0 means perfectly accurate,
+     * @return The accuracy of the last modification time in milliseconds. A value of 0 means perfectly accurate,
      *         anything {@literal > 0} might be off by this value. For example, sftp has an accuracy of 1000
      *         milliseconds.
      */
@@ -105,7 +105,7 @@ public interface FileSystem {
     /**
      * Returns the name of the root file of this file system. The root name always contains a path String of "/".
      *
-     * @return the root FileName.
+     * @return The root FileName.
      */
     FileName getRootName();
 

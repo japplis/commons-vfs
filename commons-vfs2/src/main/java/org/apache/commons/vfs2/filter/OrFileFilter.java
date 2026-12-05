@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -72,7 +72,7 @@ public class OrFileFilter implements FileFilter, ConditionalFileFilter, Serializ
      * Constructs a new instance of {@code OrFileFilter} with the specified
      * filters.
      *
-     * @param fileFilters the file filters for this filter, copied, null ignored
+     * @param fileFilters The file filters for this filter, copied, null ignored
      */
     public OrFileFilter(final List<FileFilter> fileFilters) {
         if (fileFilters == null) {
@@ -116,7 +116,7 @@ public class OrFileFilter implements FileFilter, ConditionalFileFilter, Serializ
     /**
      * Provide a String representation of this file filter.
      *
-     * @return a String representation
+     * @return A String representation
      */
     @Override
     public String toString() {

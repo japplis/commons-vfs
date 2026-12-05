@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -46,8 +46,8 @@ public class RamFileObject extends AbstractFileObject<RamFileSystem> {
     /**
      * Constructs a new instance.
      *
-     * @param fileName the file name.
-     * @param fileSystem the file system.
+     * @param fileName The file name.
+     * @param fileSystem The file system.
      */
     protected RamFileObject(final AbstractFileName fileName, final RamFileSystem fileSystem) {
         super(fileName, fileSystem);
@@ -183,8 +183,8 @@ public class RamFileObject extends AbstractFileObject<RamFileSystem> {
      * (non-Javadoc)
      *
      * @see org.apache.commons.vfs2.provider.AbstractFileObject#doSetLastModifiedTime(long)
+     * @since 2.0
      */
-    /** @since 2.0 */
     @Override
     protected boolean doSetLastModifiedTime(final long modtime) throws Exception {
         data.setLastModified(modtime);
@@ -203,7 +203,7 @@ public class RamFileObject extends AbstractFileObject<RamFileSystem> {
     }
 
     /**
-     * @return Returns the data.
+     * @return The data.
      */
     RamFileData getData() {
         return data;
@@ -222,7 +222,7 @@ public class RamFileObject extends AbstractFileObject<RamFileSystem> {
 
     /**
      * @param newSize The new buffer size.
-     * @throws IOException if the new size exceeds the limit
+     * @throws IOException Thrown if the new size exceeds the limit
      */
     synchronized void resize(final long newSize) throws IOException {
         final RamFileSystem afs = getAbstractFileSystem();
@@ -248,7 +248,7 @@ public class RamFileObject extends AbstractFileObject<RamFileSystem> {
     }
 
     /**
-     * @return Returns the size of the {@link RamFileData}.
+     * @return The size of the {@link RamFileData}.
      */
     int size() {
         return data == null ? 0 : data.size();

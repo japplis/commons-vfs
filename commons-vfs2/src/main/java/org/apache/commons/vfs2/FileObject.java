@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -104,9 +104,22 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     FileObject[] EMPTY_ARRAY = {};
 
     /**
+     * Closes the given file object.
+     *
+     * @param fileObject A file object, may be null.
+     * @throws FileSystemException See {@link FileObject#close()}.
+     * @since 2.11.0
+     */
+    static void close(final FileObject fileObject) throws FileSystemException {
+        if (fileObject != null) {
+            fileObject.close();
+        }
+    }
+
+    /**
      * Queries the file if it is possible to rename it to newfile.
      *
-     * @param newfile the new file(-name)
+     * @param newfile The new file(-name)
      * @return true it this is the case
      */
     boolean canRenameTo(FileObject newfile);
@@ -179,7 +192,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
      * </p>
      *
      * @param selector The selector to use to select which files to delete.
-     * @return the number of deleted objects
+     * @return The number of deleted objects
      * @throws FileSystemException If this file or one of its descendants is read-only, or on error deleting this file
      *             or one of its descendants.
      */
@@ -188,7 +201,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Deletes this file and all children.
      *
-     * @return the number of deleted files.
+     * @return The number of deleted files.
      * @throws FileSystemException if an error occurs.
      * @see #delete(FileSelector)
      * @see Selectors#SELECT_ALL
@@ -216,7 +229,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Finds the set of matching descendants of this file.
      *
-     * @param selector the selector used to determine if the file should be selected
+     * @param selector The selector used to determine if the file should be selected
      * @param depthwise controls the ordering in the list. e.g. deepest first
      * @param selected container for selected files. list needs not to be empty.
      * @throws FileSystemException if an error occurs.
@@ -276,7 +289,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Gets the name of this file.
      *
-     * @return the FileName.
+     * @return The FileName, not {@code null}.
      */
     FileName getName();
 
@@ -291,7 +304,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Gets a Path representing this file.
      *
-     * @return the Path for the file.
+     * @return The Path for the file.
      * @since 2.7.0
      */
     default Path getPath() {
@@ -316,7 +329,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Gets a URI representing this file.
      *
-     * @return the URI for the file.
+     * @return The URI for the file, not {@code null}.
      * @since 2.7.0
      */
     default URI getURI() {
@@ -326,27 +339,27 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     /**
      * Gets a URL representing this file.
      *
-     * @return the URL for the file.
+     * @return The URL for the file.
      * @throws FileSystemException if an error occurs.
      */
     URL getURL() throws FileSystemException;
 
     /**
-     * Checks if the fileObject is attached.
+     * Tests whether the fileObject is attached.
      *
      * @return true if the FileObject is attached.
      */
     boolean isAttached();
 
     /**
-     * Checks if someone reads/write to this file.
+     * Tests whether someone reads/write to this file.
      *
      * @return true if the file content is open.
      */
     boolean isContentOpen();
 
     /**
-     * Determines if this file is executable.
+     * Tests whether this file is executable.
      *
      * @return {@code true} if this file is executable, {@code false} if not.
      * @throws FileSystemException On error determining if this file exists.
@@ -354,7 +367,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     boolean isExecutable() throws FileSystemException;
 
     /**
-     * Checks if this file is a regular file.
+     * Tests whether this file is a regular file.
      *
      * @return true if this file is a regular file.
      * @throws FileSystemException if an error occurs.
@@ -365,7 +378,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     boolean isFile() throws FileSystemException;
 
     /**
-     * Checks if this file is a folder.
+     * Tests whether this file is a folder.
      *
      * @return true if this file is a folder.
      * @throws FileSystemException if an error occurs.
@@ -376,7 +389,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     boolean isFolder() throws FileSystemException;
 
     /**
-     * Determines if this file is hidden.
+     * Tests whether this file is hidden.
      *
      * @return {@code true} if this file is hidden, {@code false} if not.
      * @throws FileSystemException On error determining if this file exists.
@@ -384,7 +397,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     boolean isHidden() throws FileSystemException;
 
     /**
-     * Determines if this file can be read.
+     * Tests whether this file can be read.
      *
      * @return {@code true} if this file is readable, {@code false} if not.
      * @throws FileSystemException On error determining if this file exists.
@@ -392,7 +405,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     boolean isReadable() throws FileSystemException;
 
     /**
-     * Determines if this file is a symbolic link.
+     * Tests whether this file is a symbolic link.
      *
      * @return {@code true} if this file is a symbolic link, {@code false} if not.
      * @throws FileSystemException On error determining if this file exists.
@@ -404,7 +417,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
     }
 
     /**
-     * Determines if this file can be written to.
+     * Tests whether this file can be written to.
      *
      * @return {@code true} if this file is writable, {@code false} if not.
      * @throws FileSystemException On error determining if this file exists.
@@ -418,7 +431,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
      * If the destFile exists, it is deleted first.
      * </p>
      *
-     * @param destFile the New file name.
+     * @param destFile The New file name.
      * @throws FileSystemException If this file is read-only, or if the source file does not exist, or on error copying
      *             the file.
      */
@@ -446,7 +459,7 @@ public interface FileObject extends Comparable<FileObject>, Iterable<FileObject>
      * Refer to {@link NameScope} for a description of how names are resolved in the different scopes.
      *
      * @param name The name to resolve.
-     * @param scope the NameScope for the file.
+     * @param scope The NameScope for the file.
      * @return The file.
      * @throws FileSystemException On error parsing the path, or on error finding the file.
      */

@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -18,11 +18,11 @@ package org.apache.commons.vfs2.auth;
 
 import java.util.Objects;
 
+import org.apache.commons.lang3.CharSequenceUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.commons.vfs2.UserAuthenticationData;
 import org.apache.commons.vfs2.UserAuthenticator;
-import org.apache.commons.vfs2.util.UserAuthenticatorUtils;
 
 /**
  * Provides always the same credentials data passed in with the constructor.
@@ -31,13 +31,13 @@ public class StaticUserAuthenticator implements UserAuthenticator, Comparable<St
 
     private static final Log LOG = LogFactory.getLog(StaticUserAuthenticator.class);
 
-    /** The user name */
+    /** The user name. */
     private final String userName;
 
-    /** The password */
+    /** The password. */
     private final String password;
 
-    /** The user domain */
+    /** The user domain. */
     private final String domain;
 
     /**
@@ -58,13 +58,11 @@ public class StaticUserAuthenticator implements UserAuthenticator, Comparable<St
             if (otherString == null) {
                 return 1;
             }
-
             return thisString.compareTo(otherString);
         }
         if (otherString != null) {
             return -1;
         }
-
         return 0;
     }
 
@@ -90,18 +88,14 @@ public class StaticUserAuthenticator implements UserAuthenticator, Comparable<St
         if (this == obj) {
             return true;
         }
-
         if (obj == null) {
             return false;
         }
-
         if (getClass() != obj.getClass()) {
             return false;
         }
-
         final StaticUserAuthenticator other = (StaticUserAuthenticator) obj;
-        return Objects.equals(domain, other.domain) && Objects.equals(userName, other.userName)
-            && Objects.equals(password, other.password);
+        return Objects.equals(domain, other.domain) && Objects.equals(userName, other.userName) && Objects.equals(password, other.password);
     }
 
     /**
@@ -123,11 +117,11 @@ public class StaticUserAuthenticator implements UserAuthenticator, Comparable<St
         final UserAuthenticationData data = new UserAuthenticationData();
         for (final UserAuthenticationData.Type type : types) {
             if (type == UserAuthenticationData.DOMAIN) {
-                data.setData(UserAuthenticationData.DOMAIN, UserAuthenticatorUtils.toChar(domain));
+                data.setData(UserAuthenticationData.DOMAIN, CharSequenceUtils.toCharArray(domain));
             } else if (type == UserAuthenticationData.USERNAME) {
-                data.setData(UserAuthenticationData.USERNAME, UserAuthenticatorUtils.toChar(userName));
+                data.setData(UserAuthenticationData.USERNAME, CharSequenceUtils.toCharArray(userName));
             } else if (type == UserAuthenticationData.PASSWORD) {
-                data.setData(UserAuthenticationData.PASSWORD, UserAuthenticatorUtils.toChar(password));
+                data.setData(UserAuthenticationData.PASSWORD, CharSequenceUtils.toCharArray(password));
             } else if (LOG.isDebugEnabled()) {
                 LOG.debug(StaticUserAuthenticator.class.getSimpleName()
                         + " does not support authentication data type '" + type

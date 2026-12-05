@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -28,7 +28,7 @@ import java.util.Map;
 public class PosixPermissions {
 
     /**
-     * Permission types.
+     * Enumerates permission types.
      */
     public enum Type {
 
@@ -89,7 +89,7 @@ public class PosixPermissions {
         /**
          * Gets the mask for this permission.
          *
-         * @return the mask for this permission.
+         * @return The mask for this permission.
          */
         public int getMask() {
             return mask;
@@ -212,7 +212,7 @@ public class PosixPermissions {
      *
      * @param executable Whether the new permissions should be readable.
      * @param ownerOnly Whether the new permissions are only for the owner.
-     * @return the new permissions.
+     * @return The new permissions.
      */
     public int makeExecutable(final boolean executable, final boolean ownerOnly) {
         final EnumMap<Type, Boolean> map = new EnumMap<>(Type.class);
@@ -229,7 +229,7 @@ public class PosixPermissions {
      *
      * @param readable Whether the new permissions should be readable.
      * @param ownerOnly Whether the new permissions are only for the owner.
-     * @return the new permissions.
+     * @return The new permissions.
      */
     public Integer makeReadable(final boolean readable, final boolean ownerOnly) {
         final EnumMap<Type, Boolean> map = new EnumMap<>(Type.class);
@@ -246,7 +246,7 @@ public class PosixPermissions {
      *
      * @param writable Whether the new permissions should be readable.
      * @param ownerOnly Whether the new permissions are only for the owner.
-     * @return the new permissions.
+     * @return The new permissions.
      */
     public Integer makeWritable(final boolean writable, final boolean ownerOnly) {
         final EnumMap<Type, Boolean> map = new EnumMap<>(Type.class);

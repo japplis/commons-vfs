@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -40,7 +40,7 @@ public class DecoratedFileObject implements FileObject {
     /**
      * Constructs a new instance to decorate the given FileObject.
      *
-     * @param fileObject the FileObject to decorate.
+     * @param fileObject The FileObject to decorate.
      */
     public DecoratedFileObject(final FileObject fileObject) {
         this.fileObject = fileObject;
@@ -125,7 +125,7 @@ public class DecoratedFileObject implements FileObject {
     /**
      * Gets the decorated fileObject.
      *
-     * @return the decorated fileObject.
+     * @return The decorated fileObject.
      */
     public FileObject getDecoratedFileObject() {
         return fileObject;

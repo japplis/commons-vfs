@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -69,7 +69,7 @@ public class URLFileName extends GenericFileName {
     /**
      * Appends query string to the URI.
      *
-     * @return the URI
+     * @return The URI
      */
     @Override
     protected String createURI() {
@@ -88,7 +88,7 @@ public class URLFileName extends GenericFileName {
     /**
      * Gets the path and query string e.g. /path/servlet?param1=true.
      *
-     * @return the path and its query string
+     * @return The path and its query string
      */
     public String getPathQuery() {
         final StringBuilder sb = new StringBuilder(BUFFER_SIZE);
@@ -102,7 +102,7 @@ public class URLFileName extends GenericFileName {
     /**
      * Gets the path encoded suitable for url like file system e.g. (http, webdav).
      *
-     * @param charset the charset used for the path encoding
+     * @param charset The charset used for the path encoding
      * @return The encoded path.
      * @throws URIException If an error occurs encoding the URI.
      * @throws FileSystemException If some other error occurs.
@@ -129,7 +129,7 @@ public class URLFileName extends GenericFileName {
     /**
      * Gets the query string.
      *
-     * @return the query string part of the file name
+     * @return The query string part of the file name
      */
     public String getQueryString() {
         return queryString;
@@ -141,7 +141,7 @@ public class URLFileName extends GenericFileName {
      * @param charset The character set.
      * @return The encoded URI
      * @throws FileSystemException if some other exception occurs.
-     * @throws URIException if an exception occurs encoding the URI.
+     * @throws URIException Thrown if an exception occurs encoding the URI.
      */
     public String getURIEncoded(final String charset) throws FileSystemException, URIException {
         final StringBuilder sb = new StringBuilder(BUFFER_SIZE);

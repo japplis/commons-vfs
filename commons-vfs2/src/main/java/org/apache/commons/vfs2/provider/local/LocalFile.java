@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -46,9 +46,9 @@ public class LocalFile extends AbstractFileObject<LocalFileSystem> {
     /**
      * Creates a non-root file.
      *
-     * @param fileSystem the file system this file belongs to.
-     * @param rootFile the root file for the file system.
-     * @param name the file name on this file system.
+     * @param fileSystem The file system this file belongs to.
+     * @param rootFile The root file for the file system.
+     * @param name The file name on this file system.
      */
     protected LocalFile(final LocalFileSystem fileSystem, final String rootFile, final AbstractFileName name) {
         super(name, fileSystem);
@@ -254,7 +254,7 @@ public class LocalFile extends AbstractFileObject<LocalFileSystem> {
     /**
      * Gets the local file that this file object represents.
      *
-     * @return the local file that this file object represents.
+     * @return The local file that this file object represents.
      */
     protected File getLocalFile() {
         return file;

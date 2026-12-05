@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,10 +24,10 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 
 import org.apache.commons.lang3.SystemUtils;
-import org.apache.commons.vfs2.AbstractTestSuite;
+import org.apache.commons.vfs2.AbstractProviderTestSuite;
 import org.apache.commons.vfs2.FileObject;
 import org.apache.commons.vfs2.LastModifiedTests;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class FtpMdtmOnLastModifiedTests extends LastModifiedTests {
 
@@ -42,7 +42,7 @@ public class FtpMdtmOnLastModifiedTests extends LastModifiedTests {
         final long lastModifiedTimeMillis = fileObject.getContent().getLastModifiedTime();
         // now try to match
         final FileTime lastModifiedTime = Files
-            .getLastModifiedTime(Paths.get(getTestDirectory(), AbstractTestSuite.READ_TESTS_FOLDER, fileName));
+            .getLastModifiedTime(Paths.get(getTestDirectory(), AbstractProviderTestSuite.READ_TESTS_FOLDER, fileName));
         if (SystemUtils.IS_JAVA_1_8) {
             // Workaround OpenJDK 8 and 9 bug JDK-8177809
             // https://bugs.openjdk.java.net/browse/JDK-8177809

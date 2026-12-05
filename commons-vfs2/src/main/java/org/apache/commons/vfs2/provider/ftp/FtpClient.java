@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -46,6 +46,18 @@ public interface FtpClient {
      * @throws IOException If an I/O error occurs.
      */
     OutputStream appendFileStream(String relPath) throws IOException;
+
+    /**
+     * Changes the current working directory of the FTP session.
+     *
+     * @param relPath The pathname of the directory to change to.
+     * @return true if successfully completed, false if not.
+     * @throws IOException If an I/O error occurs.
+     * @since 2.11.0
+     */
+    default boolean changeDirectory(String relPath) throws IOException {
+        return false;
+    }
 
     /**
      * There are a few FTPClient methods that do not complete the entire sequence of FTP commands to complete a transaction.
@@ -97,7 +109,7 @@ public interface FtpClient {
     /**
      * Queries the server for a supported feature.
      *
-     * @param feature the name of the feature, converted to upper case.
+     * @param feature The name of the feature, converted to upper case.
      * @return {@code true} if the feature is present, {@code false} if the feature is not present or the FTP command
      *         failed.
      *
@@ -122,7 +134,7 @@ public interface FtpClient {
      * </p>
      *
      * @param relPath The file or directory to list.
-     * @return an array of FTPFile.
+     * @return An array of FTPFile.
      * @throws IOException If an I/O error occurs.
      */
     FTPFile[] listFiles(String relPath) throws IOException;

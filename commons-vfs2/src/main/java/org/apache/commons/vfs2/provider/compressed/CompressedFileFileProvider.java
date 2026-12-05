@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -42,10 +42,10 @@ public abstract class CompressedFileFileProvider extends AbstractLayeredFileProv
     /**
      * Create a FileSystem.
      *
-     * @param name a file name.
-     * @param file a file object.
-     * @param fileSystemOptions the file system options.
-     * @return a FileSystem.
+     * @param name A file name.
+     * @param file A file object.
+     * @param fileSystemOptions The file system options.
+     * @return A FileSystem.
      * @throws FileSystemException if a file system error occurs.
      */
     protected abstract FileSystem createFileSystem(FileName name, FileObject file, FileSystemOptions fileSystemOptions) throws FileSystemException;

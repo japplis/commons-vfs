@@ -6,7 +6,7 @@
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ *      https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -105,8 +105,8 @@ public class TarFileSystem extends AbstractFileSystem {
     /**
      * Creates a new TarArchiveInputStream.
      *
-     * @param file the file.
-     * @return a new TarArchiveInputStream.
+     * @param file The file.
+     * @return A new TarArchiveInputStream.
      * @throws FileSystemException if a file system error occurs.
      */
     protected TarArchiveInputStream createTarFile(final File file) throws FileSystemException {
@@ -127,9 +127,9 @@ public class TarFileSystem extends AbstractFileSystem {
     /**
      * Creates a new TarFileObject.
      *
-     * @param fileName the file name.
-     * @param entry the archive entry.
-     * @return a new TarFileObject.
+     * @param fileName The file name.
+     * @param entry The archive entry.
+     * @return A new TarFileObject.
      */
     protected TarFileObject createTarFileObject(final AbstractFileName fileName, final TarArchiveEntry entry) {
         return new TarFileObject(fileName, entry, this, true);
@@ -161,7 +161,7 @@ public class TarFileSystem extends AbstractFileSystem {
      * Returns the input stream for the given entry.
      *
      * @param entry The entry to seek.
-     * @return the input stream for the given entry.
+     * @return The input stream for the given entry.
      * @throws FileSystemException If an I/O error occurs.
      */
     public InputStream getInputStream(final TarArchiveEntry entry) throws FileSystemException {
@@ -183,7 +183,7 @@ public class TarFileSystem extends AbstractFileSystem {
     /**
      * Gets the TarArchiveInputStream.
      *
-     * @return the TarArchiveInputStream.
+     * @return The TarArchiveInputStream.
      * @throws FileSystemException if a file system error occurs.
      */
     protected TarArchiveInputStream getTarFile() throws FileSystemException {
